@@ -2,7 +2,7 @@
 title: "Simulación Monte Carlo"
 format: html
 editor: visual
-jupyer: python3
+jupyter: python3
 ---
 
 ## Markdown

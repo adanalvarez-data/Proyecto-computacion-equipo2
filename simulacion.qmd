@@ -1,0 +1,21 @@
+---
+title: "Simulación Monte Carlo"
+format: html
+editor: visual
+jupyer: python3
+---
+
+## Markdown
+
+\# Simulación Monte Carlo
+
+En este apartado calcularemos el área de una región de nuestra hipérbola mediante el método de Monte Carlo
+
+```{python}
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+import plotly.express as px
+
+print("¡Python funciona correctamente en Quarto!")
+```

@@ -44,17 +44,16 @@ def clasificar_conica(A, B, C):
         return "hipérbola"
 
 
+
 def angulo_rotacion(A, B, C):
     """
-    Regresa el ángulo theta en radianes que elimina el término xy.
+    Regresa el ángulo theta en radianes
+    que elimina el término xy.
     """
     A, B, C = map(sp.sympify, (A, B, C))
 
     if B == 0:
         return sp.S.Zero
-
-    if A == C:
-        return sp.pi / 4
 
     return sp.atan2(B, A - C) / 2
 

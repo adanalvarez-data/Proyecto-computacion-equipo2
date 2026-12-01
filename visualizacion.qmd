@@ -1,0 +1,173 @@
+---
+title: "Visualización y comprobación geométrica"
+jupyter: python3
+---
+
+## 1. Matriz de rotación y parametrización
+
+Para eliminar el término cruzado $Bxy$ de la ecuación general de segundo grado $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$, aplicamos una rotación de ejes por un ángulo $\theta$. Las ecuaciones de transformación entre el sistema rotado $(u, v)$ y el sistema original $(x, y)$ son:
+
+$$
+\begin{aligned}
+x &= u\cos\theta - v\sin\theta \\
+y &= u\sin\theta + v\cos\theta
+\end{aligned}
+$$
+
+Este sistema lineal es equivalente al producto de una matriz de rotación ortogonal $R(\theta)$ por el vector columna de coordenadas canónicas:
+
+$$
+\begin{pmatrix} x \\ y \end{pmatrix} =
+\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}
+\begin{pmatrix} u \\ v \end{pmatrix} = R(\theta)\begin{pmatrix} u \\ v \end{pmatrix}
+$$
+
+Verificamos simbólicamente esta equivalencia y evaluamos la matriz para nuestra hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$, cuyo ángulo de rotación es $\theta = \frac{\pi}{4}$ ($45^\circ$):
+
+```{python}
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+from funciones import angulo_rotacion, matriz_rotacion
+
+# Verificación simbólica en SymPy
+theta_sym, u_sym, v_sym = sp.symbols('theta u v', real=True)
+R_sym = sp.Matrix([
+    [sp.cos(theta_sym), -sp.sin(theta_sym)],
+    [sp.sin(theta_sym),  sp.cos(theta_sym)]
+])
+vec_uv = sp.Matrix([u_sym, v_sym])
+producto = R_sym * vec_uv
+
+display(producto)
+```
+
+En el sistema rotado $(u, v)$, la ecuación canónica es $\frac{u^2}{16} - \frac{v^2}{4} = 1$, con semiejes $a = 4$ y $b = 2$. Parametrizamos ambas ramas mediante funciones hiperbólicas ($u = \pm a\cosh t$, $v = b\sinh t$), aplicamos la matriz $R(\pi/4)$ y evaluamos el error al sustituir los puntos rotados en la ecuación original:
+
+```{python}
+A, B, C, F = 3, -10, 3, 32
+theta = angulo_rotacion(A, B, C)
+R = matriz_rotacion(theta)
+
+a, b = 4.0, 2.0
+t = np.linspace(-2.0, 2.0, 400)
+
+# Rama derecha (u > 0) y rama izquierda (u < 0) en coordenadas (u, v)
+uv_der = np.vstack([a * np.cosh(t), b * np.sinh(t)])
+uv_izq = np.vstack([-a * np.cosh(t), b * np.sinh(t)])
+
+# Rotación al sistema original (x, y)
+xy_der = R @ uv_der
+xy_izq = R @ uv_izq
+
+# Evaluación en la ecuación original: 3x^2 - 10xy + 3y^2 + 32 = 0
+def eval_conica(xy):
+    x, y = xy[0], xy[1]
+    return A * x**2 + B * x * y + C * y**2 + F
+
+error_max = max(np.max(np.abs(eval_conica(xy_der))),
+                np.max(np.abs(eval_conica(xy_izq))))
+print(f"Ángulo de rotación: {theta:.6f} rad (45°)")
+print(f"Error numérico máximo al sustituir: {error_max:.2e}")
+```
+
+El error numérico máximo es del orden de $10^{-14}$ (precisión de máquina en punto flotante), lo cual confirma que la elección del ángulo $\theta = \frac{\pi}{4}$ y el sentido de rotación son exactos.
+
+---
+
+## 2. Visualización 2D en el plano original
+
+En la @fig-conica-2d se presenta la hipérbola en el plano $(x, y)$ junto con sus ejes rotados $(u, v)$, sus vértices, focos y asíntotas ($y = 3x$ y $y = \frac{1}{3}x$).
+
+```{python}
+#| label: fig-conica-2d
+#| fig-cap: "Hipérbola rotada $3x^2 - 10xy + 3y^2 + 32 = 0$ con ejes canónicos $(u, v)$, vértices, focos y asíntotas."
+
+c = np.sqrt(a**2 + b**2)  # c = sqrt(20) = 2*sqrt(5)
+
+# Vértices y focos en (u, v) transformados a (x, y)
+vertices_uv = np.array([[a, -a], [0.0, 0.0]])
+focos_uv = np.array([[c, -c], [0.0, 0.0]])
+
+vertices_xy = R @ vertices_uv
+focos_xy = R @ focos_uv
+
+# Malla para contorno implícito
+lim = 12
+grid = np.linspace(-lim, lim, 400)
+X, Y = np.meshgrid(grid, grid)
+Z = A * X**2 + B * X * Y + C * Y**2 + F
+
+fig, ax = plt.subplots(figsize=(8, 8))
+
+# Curva implícita
+ax.contour(X, Y, Z, levels=[0], colors='#1f77b4', linewidths=2.2)
+ax.plot([], [], color='#1f77b4', linewidth=2.2, label='Hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$')
+
+# Ejes originales x, y
+ax.axhline(0, color='gray', linewidth=0.8, alpha=0.5)
+ax.axvline(0, color='gray', linewidth=0.8, alpha=0.5)
+
+# Ejes rotados u y v
+eje_u = R @ np.array([[-lim, lim], [0, 0]])
+eje_v = R @ np.array([[0, 0], [-lim, lim]])
+ax.plot(eje_u[0], eje_u[1], '--', color='#2ca02c', linewidth=1.3, label='Eje focal $u$ ($\\theta = 45^\\circ$)')
+ax.plot(eje_v[0], eje_v[1], '--', color='#ff7f0e', linewidth=1.3, label='Eje conjugado $v$ ($135^\\circ$)')
+
+# Asíntotas rotadas: v = ±(b/a)u  =>  y = 3x  y  y = (1/3)x
+x_asint = np.linspace(-lim, lim, 200)
+ax.plot(x_asint, 3 * x_asint, ':', color='#9467bd', linewidth=1.5, label='Asíntotas ($y = 3x$, $y = \\frac{1}{3}x$)')
+ax.plot(x_asint, (1/3) * x_asint, ':', color='#9467bd', linewidth=1.5)
+
+# Vértices y focos
+ax.scatter(vertices_xy[0], vertices_xy[1], color='#d62728', zorder=5, s=60, label='Vértices $V_1, V_2$')
+ax.scatter(focos_xy[0], focos_xy[1], color='black', marker='X', zorder=5, s=70, label='Focos $F_1, F_2$')
+
+ax.set_xlim(-lim, lim)
+ax.set_ylim(-lim, lim)
+ax.set_aspect('equal')
+ax.set_xlabel('$x$')
+ax.set_ylabel('$y$')
+ax.set_title('Hipérbola rotada y elementos geométricos en el plano $(x, y)$')
+ax.grid(True, linestyle=':', alpha=0.4)
+ax.legend(loc='upper left', fontsize=9)
+plt.tight_layout()
+plt.show()
+```
+
+---
+
+## 3. Comprobación del lugar geométrico
+
+Por definición geométrica, una hipérbola es el lugar geométrico de los puntos $P(x, y)$ del plano tales que el valor absoluto de la diferencia de sus distancias a dos puntos fijos llamados focos ($F_1$ y $F_2$) es constante e igual a la longitud del eje transverso $2a$:
+
+$$
+\left| d(P, F_1) - d(P, F_2) \right| = 2a
+$$
+
+Comprobamos esta propiedad en los 800 puntos parametrizados de ambas ramas, donde $2a = 2(4) = 8$:
+
+```{python}
+# Unimos los puntos de ambas ramas en arreglos de forma (N, 2)
+puntos_xy = np.hstack([xy_der, xy_izq]).T
+F1 = focos_xy[:, 0]
+F2 = focos_xy[:, 1]
+
+# Distancias euclidianas a cada foco
+dist_F1 = np.linalg.norm(puntos_xy - F1, axis=1)
+dist_F2 = np.linalg.norm(puntos_xy - F2, axis=1)
+
+diferencia_abs = np.abs(dist_F1 - dist_F2)
+constante_2a = 2 * a
+
+cumple_lugar = np.allclose(diferencia_abs, constante_2a)
+error_lugar = np.max(np.abs(diferencia_abs - constante_2a))
+
+print(f"Valor teórico 2a: {constante_2a}")
+print(f"Mínimo calculado: {np.min(diferencia_abs):.12f}")
+print(f"Máximo calculado: {np.max(diferencia_abs):.12f}")
+print(f"Error máximo respecto a 2a: {error_lugar:.2e}")
+print(f"¿Se cumple la definición en todos los puntos?: {cumple_lugar}")
+```
+
+La diferencia absoluta de distancias se mantiene constante en $8.0$ en todos los puntos evaluados con una desviación máxima de orden $10^{-15}$, verificando numéricamente la definición métrica de la hipérbola tras la transformación ortogonal

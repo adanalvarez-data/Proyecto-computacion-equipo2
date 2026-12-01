@@ -1,0 +1,7 @@
+---
+title: "Atlas de cónicas rotadas: Equipo 2"
+---
+
+## Ecuación asignada
+
+$$3x^2 - 10xy + 3y^2 + 32 = 0$$

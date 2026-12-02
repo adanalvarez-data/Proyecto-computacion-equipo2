@@ -2,6 +2,8 @@ project:
   type: website
   output-dir: docs
 
+lang: es
+
 website:
   title: "Atlas de cónicas: Equipo 2"
   navbar:
@@ -16,11 +18,16 @@ website:
         text: Monte Carlo
       - href: conclusiones.qmd
         text: Conclusiones
+    right:
+      - icon: github
+        href: https://github.com/adanalvarez-data/Proyecto-computacion-equipo2
+        aria-label: Repositorio en GitHub
 
 format:
   html:
     theme: cosmo
     toc: true
+    code-fold: show
 
 execute:
   error: true

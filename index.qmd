@@ -1,7 +1,40 @@
 ---
-title: "Atlas de cónicas rotadas: Equipo 2"
+title: "Atlas de cónicas: $3x^2 - 10xy + 3y^2 + 32 = 0$"
+subtitle: "Proyecto Integrador · Geometría Analítica y Taller de Cómputo · ENES Juriquilla, UNAM"
+author:
+  - Adán 
+  - Paulina Nava
+  - Citlalli
+  - Xóchitl 
+date: "2026-12-03"
 ---
 
-## Ecuación asignada
+## Presentación
 
-$$3x^2 - 10xy + 3y^2 + 32 = 0$$
+En este sitio analizamos la cónica
+
+$$
+3x^2 - 10xy + 3y^2 + 32 = 0
+$$
+
+integrando los temas de **Geometría Analítica** (clasificación mediante el discriminante, rotación de ejes, elementos de las cónicas y lugares geométricos) con las herramientas del **Taller de Cómputo**: **SymPy** para el análisis algebraico, **NumPy** para las transformaciones y la simulación, y **Matplotlib** y **Plotly** para las gráficas. El término $xy$ indica que la cónica está **rotada** respecto a los ejes coordenados.
+
+## Resumen de resultados
+
+| Resultado | Valor |
+| :--- | :--- |
+| Tipo de cónica | hipérbola |
+| Ángulo de rotación | $45^\circ$ ($\frac{\pi}{4}\text{ rad}$) |
+| Forma canónica | $\dfrac{u^2}{16} - \dfrac{v^2}{4} = 1$ |
+| Semiejes | $a = 4,\; b = 2$ |
+| Excentricidad | $e = \dfrac{\sqrt{5}}{2} \approx 1.118$ |
+| Área exacta (rama y lado recto) | $2\sqrt{5} - 8\ln\left(\dfrac{1 + \sqrt{5}}{2}\right) \approx 0.6224$ |
+
+## Contenido del sitio
+
+| Página | Contenido |
+| :--- | :--- |
+| [Análisis](analisis.qmd) | Pruebas de las funciones, clasificación, rotación de ejes, forma canónica y elementos. |
+| [Visualización](visualizacion.qmd) | Gráfica 2D, comprobación con la matriz de rotación, lugar geométrico y gráfica 3D. |
+| [Monte Carlo](simulacion.qmd) | Estimación del área entre una rama y su lado recto, y gráfica de convergencia. |
+| [Conclusiones](conclusiones.qmd) | Lo que aprendimos, distribución del trabajo y referencias. |

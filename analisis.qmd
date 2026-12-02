@@ -2,3 +2,140 @@
 title: "Análisis algebraico"
 jupyter: python3
 ---
+
+```{python}
+import sympy as sp
+from funciones import (
+    x, y, u, v,
+    coeficientes, clasificar_conica, angulo_rotacion, rotar_ecuacion
+)
+
+ecuacion = 3 * x**2 - 10 * x * y + 3 * y**2 + 32
+```
+
+## Funciones del proyecto
+
+Todas las funciones que usamos en el sitio están definidas en `funciones.py`:
+
+```{.python filename="funciones.py"}
+{{< include funciones.py >}}
+```
+
+## Pruebas de las funciones
+
+Antes de analizar la ecuación del equipo, verificamos cada función con cónicas sencillas cuyos resultados conocemos a mano:
+
+```{python}
+# Clasificación sin término xy
+assert clasificar_conica(1, 0, 1) == "elipse"        # x^2 + y^2 = 1
+assert clasificar_conica(1, 0, 0) == "parábola"      # x^2 - y = 0
+assert clasificar_conica(1, 0, -1) == "hipérbola"    # x^2 - y^2 = 1
+
+# Clasificación con término xy
+assert clasificar_conica(0, 1, 0) == "hipérbola"     # xy = 4
+
+# Ángulo de rotación en radianes
+assert angulo_rotacion(1, 0, 4) == 0                 # sin término xy
+assert angulo_rotacion(0, 1, 0) == sp.pi / 4         # A = C con término xy
+
+# Extracción de coeficientes
+assert coeficientes(2*x**2 - 3*x*y + y**2 + 4*x - 5*y + 6) == [2, -3, 1, 4, -5, 6]
+
+print("Todas las pruebas pasaron.")
+```
+
+## Clasificación
+
+Extraemos los coeficientes de $3x^2 - 10xy + 3y^2 + 32 = 0$ y calculamos el discriminante $\Delta = B^2 - 4AC$:
+
+```{python}
+A, B, C, D, E, F = coeficientes(ecuacion)
+discriminante = B**2 - 4 * A * C
+tipo = clasificar_conica(A, B, C)
+
+print(f"A = {A}, B = {B}, C = {C}, D = {D}, E = {E}, F = {F}")
+print(f"Discriminante: {discriminante}")
+print(f"Tipo de cónica: {tipo}")
+```
+
+Como $\Delta = (-10)^2 - 4(3)(3) = 64 > 0$, la cónica es una **hipérbola**.
+
+## Rotación de ejes
+
+Para eliminar el término $Bxy$ usamos $\tan(2\theta) = \frac{B}{A - C}$. En nuestra ecuación $A = C = 3$, por lo que $A - C = 0$ y la tangente no está definida. Esto corresponde al caso $A = C$: tomamos $2\theta = \frac{\pi}{2}$ y rotamos $\theta = \frac{\pi}{4}$ ($45^\circ$).
+
+```{python}
+theta = angulo_rotacion(A, B, C)
+print(f"theta = {theta} rad = {sp.deg(theta)}°")
+```
+
+Sustituimos $x = u\cos\theta - v\sin\theta$ y $y = u\sin\theta + v\cos\theta$:
+
+```{python}
+rotada = rotar_ecuacion(ecuacion, theta)
+print(rotada, "= 0")
+```
+
+La ecuación en $(u, v)$ queda como $-2u^2 + 8v^2 + 32 = 0$, ya sin término cruzado $uv$.
+
+## Forma canónica
+
+Pasamos el término independiente y dividimos entre $-32$:
+
+```{python}
+canonica = sp.expand((rotada - 32) / (-32))
+print(canonica, "= 1")
+```
+
+$$
+\frac{u^2}{16} - \frac{v^2}{4} = 1
+$$
+
+De aquí obtenemos los semiejes $a = 4$ y $b = 2$, con eje focal sobre el eje $u$.
+
+## Elementos
+
+Calculamos $c = \sqrt{a^2 + b^2}$, la excentricidad $e = \frac{c}{a}$, vértices, focos y asíntotas en ambos sistemas:
+
+```{python}
+a, b = sp.Integer(4), sp.Integer(2)
+c = sp.sqrt(a**2 + b**2)
+e = c / a
+
+R = sp.Matrix([
+    [sp.cos(theta), -sp.sin(theta)],
+    [sp.sin(theta),  sp.cos(theta)]
+])
+
+def a_xy(punto):
+    """Convierte un punto de coordenadas (u, v) a (x, y)."""
+    return tuple(sp.simplify(R * sp.Matrix(punto)))
+
+V1, V2 = a_xy((a, 0)), a_xy((-a, 0))
+F1, F2 = a_xy((c, 0)), a_xy((-c, 0))
+
+# Asíntotas en (x, y) mediante la rotación inversa
+u_xy = x * sp.cos(theta) + y * sp.sin(theta)
+v_xy = -x * sp.sin(theta) + y * sp.cos(theta)
+asintota_1 = sp.solve(v_xy - (b / a) * u_xy, y)[0]
+asintota_2 = sp.solve(v_xy + (b / a) * u_xy, y)[0]
+
+print(f"c = {c}, e = {e}")
+print("Vértices en (x, y):", V1, V2)
+print("Focos en (x, y):", F1, F2)
+print("Asíntotas en (x, y): y =", asintota_1, " y  y =", asintota_2)
+
+# Comprobación de que los vértices cumplen la ecuación original
+assert sp.simplify(ecuacion.subs({x: V1[0], y: V1[1]})) == 0
+assert sp.simplify(ecuacion.subs({x: V2[0], y: V2[1]})) == 0
+print("Comprobación de vértices en la ecuación original: correcta.")
+```
+
+| Elemento | En $(u, v)$ | En $(x, y)$ |
+| :--- | :--- | :--- |
+| Centro | $(0, 0)$ | $(0, 0)$ |
+| Vértices | $(\pm 4, 0)$ | $(2\sqrt{2},\, 2\sqrt{2}),\; (-2\sqrt{2},\, -2\sqrt{2})$ |
+| Focos | $(\pm 2\sqrt{5}, 0)$ | $(\sqrt{10},\, \sqrt{10}),\; (-\sqrt{10},\, -\sqrt{10})$ |
+| Excentricidad | $e = \dfrac{\sqrt{5}}{2}$ | $e = \dfrac{\sqrt{5}}{2}$ |
+| Eje focal | $v = 0$ | $y = x$ |
+| Asíntotas | $v = \dfrac{1}{2}u,\; v = -\dfrac{1}{2}u$ | $y = 3x,\; y = \dfrac{1}{3}x$ |

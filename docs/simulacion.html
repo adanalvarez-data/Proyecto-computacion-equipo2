@@ -227,7 +227,7 @@ window.Quarto = {
 
 <p>En este apartado calcularemos el área de una región de nuestra hipérbola mediante el método de Monte Carlo.</p>
 <p>Instalación de programas:</p>
-<div id="24e74cd1" class="cell" data-execution_count="1">
+<div id="82fe5982" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -248,7 +248,7 @@ window.Quarto = {
 <p>Por lo tanto, el área está dada por:</p>
 <p><span class="math display">\[A=\int_{-1}^{1}
 \left(2\sqrt{5}-4\sqrt{1+\frac{v^2}{4}}\right)dv\]</span></p>
-<div id="0762aa46" class="cell" data-execution_count="2">
+<div id="9bb48c36" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Definimos nuestra variable</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> sp.symbols(<span class="st">'v'</span>, real<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -284,7 +284,7 @@ window.Quarto = {
 <p>Un punto <span class="math inline">\((u,v)\)</span> pertenece a la región cuando cumple:</p>
 <p><span class="math display">\[u\geq 4\sqrt{1+\frac{v^2}{4}}\]</span></p>
 <p>La estimación del área se obtiene mediante la proporción de puntos que caen dentro de la región.</p>
-<div id="d25477dc" class="cell" data-execution_count="3">
+<div id="3268d7ef" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fijamos una semilla para reproducir los resultados</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">42</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -327,7 +327,7 @@ Error absoluto: 0.0025911081438916295</code></pre>
 </div>
 <section id="visualización-de-los-puntos-aleatorios" class="level3">
 <h3 class="anchored" data-anchor-id="visualización-de-los-puntos-aleatorios">Visualización de los puntos aleatorios</h3>
-<div id="f7215089" class="cell" data-execution_count="4">
+<div id="f719226c" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>plt.scatter(</span>
@@ -373,7 +373,7 @@ Error absoluto: 0.0025911081438916295</code></pre>
 <h2 class="anchored" data-anchor-id="convergencia-del-error">3. Convergencia del error</h2>
 <p>Analizamos cómo cambia la aproximación del área al incrementar progresivamente la cantidad de puntos generados mediante el método de Monte Carlo.</p>
 <p>Para ello, calculamos el error absoluto respecto al valor exacto obtenido con SymPy.</p>
-<div id="da7fb7b2" class="cell" data-execution_count="5">
+<div id="08412593" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos la suma acumulada de puntos dentro de la región</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>acumulados <span class="op">=</span> np.cumsum(dentro)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>

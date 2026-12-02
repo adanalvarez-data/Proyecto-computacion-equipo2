@@ -17,7 +17,6 @@ import plotly.express as px
 
 print("¡Python funciona correctamente en Quarto!")
 ```
-```
 
 ## 1. Cálculo del área exacta
 
@@ -194,5 +193,4 @@ Se observa que el error presenta fluctuaciones debido a la naturaleza aleatoria 
 
 Al utilizar 100,000 puntos obtuvimos un área aproximada de 0.62503246, mientras que el valor exacto calculado mediante SymPy fue de 0.62244135. Esto produjo un error absoluto de 0.00259111.
 
-Por lo tanto, los resultados muestran que el método de Monte Carlo permite aproximar satisfactoriamente el área de la región estudiada.
-(Completa simulacion Monte Carlo)
+Por lo tanto, los resultados muestran que el método de Monte Carlo permite aproximar satisfactoriamente el área de la región estudiada. (Completa simulacion Monte Carlo)

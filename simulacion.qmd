@@ -5,11 +5,9 @@ editor: visual
 jupyter: python3
 ---
 
-## Markdown
+En este apartado calcularemos el área de una región de nuestra hipérbola mediante el método de Monte Carlo.
 
-\# Simulación Monte Carlo
-
-En este apartado calcularemos el área de una región de nuestra hipérbola mediante el método de Monte Carlo
+Instalación de programas:
 
 ```{python}
 import sympy as sp
@@ -19,3 +17,182 @@ import plotly.express as px
 
 print("¡Python funciona correctamente en Quarto!")
 ```
+```
+
+## 1. Cálculo del área exacta
+
+La ecuación canónica de nuestra hipérbola es:
+
+$$\frac{u^2}{16}-\frac{v^2}{4}=1$$
+
+Despejando la rama derecha:
+
+$$u=4\sqrt{1+\frac{v^2}{4}}$$
+
+El lado recto se encuentra en $u=2\sqrt{5}$, con límites $-1\leq v\leq 1$.
+
+Por lo tanto, el área está dada por:
+
+$$A=\int_{-1}^{1}
+\left(2\sqrt{5}-4\sqrt{1+\frac{v^2}{4}}\right)dv$$
+
+```{python}
+# Definimos nuestra variable
+v = sp.symbols('v', real=True)
+
+# Definimos el lado recto
+c = 2 * sp.sqrt(5)
+
+# Ecuación de la rama derecha
+u_hiperbola = 4 * sp.sqrt(1 + v**2 / 4)
+
+# Calculamos el área mediante una integral
+area_exacta = sp.integrate(
+    c - u_hiperbola,
+    (v, -1, 1)
+)
+
+# Mostramos los resultados
+print("Área exacta:")
+sp.pprint(area_exacta)
+
+print("Área aproximada:")
+print(sp.N(area_exacta))
+```
+
+## 2. Simulación mediante Monte Carlo
+
+Para aproximar el área utilizaremos el método de Monte Carlo, generando puntos aleatorios dentro de un rectángulo que contiene la región de interés.
+
+Un punto $(u,v)$ pertenece a la región cuando cumple:
+
+$$u\geq 4\sqrt{1+\frac{v^2}{4}}$$
+
+La estimación del área se obtiene mediante la proporción de puntos que caen dentro de la región.
+
+```{python}
+
+# Fijamos una semilla para reproducir los resultados
+np.random.seed(42)
+
+# Cantidad de puntos aleatorios
+N = 100000
+
+# Generamos coordenadas aleatorias dentro del rectángulo
+v_aleatorios = np.random.uniform(-1, 1, N)
+u_aleatorios = np.random.uniform(4, 2*np.sqrt(5), N)
+
+# Comprobamos qué puntos pertenecen a nuestra región
+dentro = u_aleatorios >= 4*np.sqrt(1 + v_aleatorios**2 / 4)
+
+# Contamos los puntos que quedaron dentro
+N_dentro = np.sum(dentro)
+
+# Calculamos el área del rectángulo
+area_rectangulo = 2 * (2*np.sqrt(5) - 4)
+
+# Estimamos el área mediante Monte Carlo
+area_aproximada = (N_dentro / N) * area_rectangulo
+
+# Calculamos el error respecto al área exacta
+valor_exacto = float(sp.N(area_exacta))
+error = abs(area_aproximada - valor_exacto)
+
+# Mostramos los resultados
+print("Cantidad total de puntos:", N)
+print("Puntos dentro de la región:", N_dentro)
+print("Área exacta:", valor_exacto)
+print("Área aproximada:", area_aproximada)
+print("Error absoluto:", error)
+
+```
+
+### Visualización de los puntos aleatorios
+
+```{python}
+plt.figure(figsize=(9, 6))
+
+plt.scatter(
+    v_aleatorios[~dentro],
+    u_aleatorios[~dentro],
+    s=2,
+    alpha=0.3,
+    label="Fuera de la región"
+)
+
+plt.scatter(
+    v_aleatorios[dentro],
+    u_aleatorios[dentro],
+    s=2,
+    alpha=0.3,
+    label="Dentro de la región"
+)
+
+v_curva = np.linspace(-1, 1, 300)
+u_curva = 4*np.sqrt(1 + v_curva**2 / 4)
+
+plt.plot(v_curva, u_curva, label="Hipérbola")
+plt.axhline(2*np.sqrt(5), linestyle="--",
+            label="Lado recto")
+
+plt.xlabel("v")
+plt.ylabel("u")
+plt.title("Simulación de puntos mediante Monte Carlo")
+plt.legend()
+plt.grid(alpha=0.3)
+plt.show()
+```
+
+## 3. Convergencia del error
+
+Analizamos cómo cambia la aproximación del área al incrementar progresivamente la cantidad de puntos generados mediante el método de Monte Carlo.
+
+Para ello, calculamos el error absoluto respecto al valor exacto obtenido con SymPy.
+
+```{python}
+
+# Calculamos la suma acumulada de puntos dentro de la región
+acumulados = np.cumsum(dentro)
+
+# Elegimos diferentes cantidades de puntos para analizar
+cantidades = np.unique(
+    np.logspace(2, np.log10(N), 200).astype(int)
+)
+
+# Calculamos las aproximaciones para cada cantidad de puntos
+areas_estimadas = (
+    acumulados[cantidades - 1] / cantidades
+) * area_rectangulo
+
+# Calculamos los errores absolutos
+errores = np.abs(areas_estimadas - valor_exacto)
+
+# Creamos la gráfica
+plt.figure(figsize=(10, 6))
+
+plt.plot(cantidades, errores, label="Error absoluto")
+
+plt.xscale("log")
+plt.yscale("log")
+
+plt.xlabel("Cantidad de puntos generados")
+plt.ylabel("Error absoluto")
+plt.title("Convergencia del error - Método de Monte Carlo")
+
+plt.grid(True, which="both", alpha=0.3)
+plt.legend()
+
+plt.show()
+
+```
+
+### Interpretación de los resultados
+
+La gráfica muestra el comportamiento del error absoluto conforme aumenta la cantidad de puntos generados mediante el método de Monte Carlo.
+
+Se observa que el error presenta fluctuaciones debido a la naturaleza aleatoria de la simulación, por lo que no disminuye de manera estrictamente monótona. Sin embargo, su tendencia general es descendente, lo que indica que al incrementar el número de puntos la aproximación tiende a mejorar.
+
+Al utilizar 100,000 puntos obtuvimos un área aproximada de 0.62503246, mientras que el valor exacto calculado mediante SymPy fue de 0.62244135. Esto produjo un error absoluto de 0.00259111.
+
+Por lo tanto, los resultados muestran que el método de Monte Carlo permite aproximar satisfactoriamente el área de la región estudiada.
+(Completa simulacion Monte Carlo)

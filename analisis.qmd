@@ -1,6 +1,10 @@
 ---
 title: "Análisis algebraico"
 jupyter: python3
+format:
+  html:
+    code-fold: false
+    code-tools: false
 ---
 
 ```{python}

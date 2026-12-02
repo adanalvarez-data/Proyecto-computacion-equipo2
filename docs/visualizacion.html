@@ -247,7 +247,7 @@ y &amp;= u\sin\theta + v\cos\theta
 \begin{pmatrix} u\cos\theta - v\sin\theta \\ u\sin\theta + v\cos\theta \end{pmatrix}
 \]</span></p>
 <p>Lo verificamos con SymPy:</p>
-<div id="d383b9fc" class="cell" data-execution_count="1">
+<div id="22de6031" class="cell" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
@@ -271,7 +271,7 @@ y &amp;= u\sin\theta + v\cos\theta
 </div>
 <p>Para nuestra ecuación <span class="math inline">\(3x^2 - 10xy + 3y^2 + 32 = 0\)</span>, tenemos <span class="math inline">\(A = C = 3\)</span>. Como <span class="math inline">\(A - C = 0\)</span>, el denominador de <span class="math inline">\(\tan(2\theta) = \frac{B}{A - C}\)</span> es cero; entonces <span class="math inline">\(2\theta = \frac{\pi}{2}\)</span> y rotamos <span class="math inline">\(\theta = \frac{\pi}{4}\)</span> (<span class="math inline">\(45^\circ\)</span>). En el sistema <span class="math inline">\((u, v)\)</span>, la ecuación canónica queda como <span class="math inline">\(\frac{u^2}{16} - \frac{v^2}{4} = 1\)</span>, con <span class="math inline">\(a = 4\)</span> y <span class="math inline">\(b = 2\)</span>.</p>
 <p>Parametrizamos ambas ramas con <span class="math inline">\(u = \pm a\cosh t\)</span> y <span class="math inline">\(v = b\sinh t\)</span>, las giramos con <span class="math inline">\(R(\pi/4)\)</span> en NumPy y sustituimos los puntos en la ecuación original:</p>
-<div id="c4176514" class="cell" data-execution_count="2">
+<div id="1f3eb049" class="cell" data-execution_count="2">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>A, B, C, F <span class="op">=</span> <span class="dv">3</span>, <span class="op">-</span><span class="dv">10</span>, <span class="dv">3</span>, <span class="dv">32</span></span>
@@ -390,7 +390,7 @@ Figura&nbsp;1: Hipérbola <span class="math inline">\(3x^2 - 10xy + 3y^2 + 32 = 
 \left| d(P, F_1) - d(P, F_2) \right| = 2a
 \]</span></p>
 <p>Como <span class="math inline">\(a = 4\)</span>, esa diferencia debe dar <span class="math inline">\(2a = 8\)</span>. Lo comprobamos con los <span class="math inline">\(800\)</span> puntos generados en ambas ramas:</p>
-<div id="11778c16" class="cell" data-execution_count="4">
+<div id="9a2fdab8" class="cell" data-execution_count="4">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>puntos_xy <span class="op">=</span> np.hstack([xy_der, xy_izq]).T</span>

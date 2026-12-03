@@ -233,7 +233,7 @@ window.Quarto = {
 </header>
 
 
-<div id="82331199" class="cell" data-execution_count="1">
+<div id="bbc94513" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> funciones <span class="im">import</span> (</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    x, y, u, v,</span>
@@ -307,7 +307,7 @@ window.Quarto = {
 <section id="pruebas-de-las-funciones" class="level2">
 <h2 class="anchored" data-anchor-id="pruebas-de-las-funciones">Pruebas de las funciones</h2>
 <p>Antes de analizar la ecuación del equipo, verificamos cada función con cónicas sencillas cuyos resultados conocemos a mano:</p>
-<div id="1f5056f2" class="cell" data-execution_count="2">
+<div id="ee4599d1" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clasificación sin término xy</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> clasificar_conica(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>) <span class="op">==</span> <span class="st">"elipse"</span>        <span class="co"># x^2 + y^2 = 1</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> clasificar_conica(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>) <span class="op">==</span> <span class="st">"parábola"</span>      <span class="co"># x^2 - y = 0</span></span>
@@ -332,7 +332,7 @@ window.Quarto = {
 <section id="clasificación" class="level2">
 <h2 class="anchored" data-anchor-id="clasificación">Clasificación</h2>
 <p>Extraemos los coeficientes de <span class="math inline">\(3x^2 - 10xy + 3y^2 + 32 = 0\)</span> y calculamos el discriminante <span class="math inline">\(\Delta = B^2 - 4AC\)</span>:</p>
-<div id="8e5f07a2" class="cell" data-execution_count="3">
+<div id="f52ade13" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>A, B, C, D, E, F <span class="op">=</span> coeficientes(ecuacion)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>discriminante <span class="op">=</span> B<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">4</span> <span class="op">*</span> A <span class="op">*</span> C</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tipo <span class="op">=</span> clasificar_conica(A, B, C)</span>
@@ -351,7 +351,7 @@ Tipo de cónica: hipérbola</code></pre>
 <section id="rotación-de-ejes" class="level2">
 <h2 class="anchored" data-anchor-id="rotación-de-ejes">Rotación de ejes</h2>
 <p>Para eliminar el término <span class="math inline">\(Bxy\)</span> usamos <span class="math inline">\(\tan(2\theta) = \frac{B}{A - C}\)</span>. En nuestra ecuación <span class="math inline">\(A = C = 3\)</span>, por lo que <span class="math inline">\(A - C = 0\)</span> y la tangente no está definida. Esto corresponde al caso <span class="math inline">\(A = C\)</span>: tomamos <span class="math inline">\(2\theta = \frac{\pi}{2}\)</span> y rotamos <span class="math inline">\(\theta = \frac{\pi}{4}\)</span> (<span class="math inline">\(45^\circ\)</span>).</p>
-<div id="e42be2ab" class="cell" data-execution_count="4">
+<div id="50249559" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> angulo_rotacion(A, B, C)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"theta = </span><span class="sc">{</span>theta<span class="sc">}</span><span class="ss"> rad = </span><span class="sc">{</span>sp<span class="sc">.</span>deg(theta)<span class="sc">}</span><span class="ss">°"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -359,7 +359,7 @@ Tipo de cónica: hipérbola</code></pre>
 </div>
 </div>
 <p>Sustituimos <span class="math inline">\(x = u\cos\theta - v\sin\theta\)</span> y <span class="math inline">\(y = u\sin\theta + v\cos\theta\)</span>:</p>
-<div id="ccc82e55" class="cell" data-execution_count="5">
+<div id="d8d9d581" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rotada <span class="op">=</span> rotar_ecuacion(ecuacion, theta)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rotada, <span class="st">"= 0"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -371,7 +371,7 @@ Tipo de cónica: hipérbola</code></pre>
 <section id="forma-canónica" class="level2">
 <h2 class="anchored" data-anchor-id="forma-canónica">Forma canónica</h2>
 <p>Pasamos el término independiente y dividimos entre <span class="math inline">\(-32\)</span>:</p>
-<div id="58ff6c4b" class="cell" data-execution_count="6">
+<div id="106636c1" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>canonica <span class="op">=</span> sp.expand((rotada <span class="op">-</span> <span class="dv">32</span>) <span class="op">/</span> (<span class="op">-</span><span class="dv">32</span>))</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(canonica, <span class="st">"= 1"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -381,43 +381,82 @@ Tipo de cónica: hipérbola</code></pre>
 <p><span class="math display">\[
 \frac{u^2}{16} - \frac{v^2}{4} = 1
 \]</span></p>
-<p>De aquí obtenemos los semiejes <span class="math inline">\(a = 4\)</span> y <span class="math inline">\(b = 2\)</span>, con eje focal sobre el eje <span class="math inline">\(u\)</span>.</p>
+<p>De aquí obtenemos los semiejes <span class="math inline">\(a = 4\)</span> y <span class="math inline">\(b = 2\)</span>, con eje focal sobre el eje <span class="math inline">\(u\)</span>. En la <a href="#fig-canonica-uv" class="quarto-xref">Figura&nbsp;1</a> se muestra el bosquejo de la hipérbola ya alineada en el sistema <span class="math inline">\((u, v)\)</span>.</p>
+<div id="cell-fig-canonica-uv" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">'mathtext.fontset'</span>] <span class="op">=</span> <span class="st">'cm'</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">'font.family'</span>] <span class="op">=</span> <span class="st">'serif'</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>f_uv <span class="op">=</span> sp.lambdify((u, v), rotada, <span class="st">"numpy"</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>rango <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="dv">500</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>U, V <span class="op">=</span> np.meshgrid(rango, rango)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">6.2</span>))</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>ax.contour(U, V, f_uv(U, V), levels<span class="op">=</span>[<span class="dv">0</span>], colors<span class="op">=</span><span class="st">'#1b365d'</span>, linewidths<span class="op">=</span><span class="fl">1.8</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'#666666'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'#666666'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">'equal'</span>)</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="vs">r"</span><span class="dv">$</span><span class="vs">u</span><span class="dv">$</span><span class="vs">"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="vs">v</span><span class="dv">$</span><span class="vs">"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="vs">r"Hipérbola alineada en </span><span class="dv">$</span><span class="kw">(</span><span class="vs">u, v</span><span class="kw">)</span><span class="dv">$</span><span class="vs">: </span><span class="dv">$</span><span class="ch">\f</span><span class="vs">rac{u</span><span class="dv">^</span><span class="vs">2}</span><span class="op">{16}</span><span class="vs"> - </span><span class="ch">\f</span><span class="vs">rac{v</span><span class="dv">^</span><span class="vs">2}</span><span class="op">{4}</span><span class="vs"> = 1</span><span class="dv">$</span><span class="vs">"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>ax.grid(linestyle<span class="op">=</span><span class="st">':'</span>, color<span class="op">=</span><span class="st">'#d0d0d0'</span>, alpha<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-canonica-uv" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-canonica-uv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="analisis_files/figure-html/fig-canonica-uv-output-1.png" width="592" height="571" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-canonica-uv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Bosquejo de la hipérbola alineada en el sistema <span class="math inline">\((u, v)\)</span> tras rotar los ejes <span class="math inline">\(45^\circ\)</span>: <span class="math inline">\(\frac{u^2}{16} - \frac{v^2}{4} = 1\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="elementos" class="level2">
 <h2 class="anchored" data-anchor-id="elementos">Elementos</h2>
 <p>Calculamos <span class="math inline">\(c = \sqrt{a^2 + b^2}\)</span>, la excentricidad <span class="math inline">\(e = \frac{c}{a}\)</span>, vértices, focos y asíntotas en ambos sistemas:</p>
-<div id="99387308" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> sp.Integer(<span class="dv">4</span>), sp.Integer(<span class="dv">2</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> sp.sqrt(a<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> b<span class="op">**</span><span class="dv">2</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> c <span class="op">/</span> a</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> sp.Matrix([</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    [sp.cos(theta), <span class="op">-</span>sp.sin(theta)],</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    [sp.sin(theta),  sp.cos(theta)]</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>])</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> a_xy(punto):</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Convierte un punto de coordenadas (u, v) a (x, y)."""</span></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">tuple</span>(sp.simplify(R <span class="op">*</span> sp.Matrix(punto)))</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>V1, V2 <span class="op">=</span> a_xy((a, <span class="dv">0</span>)), a_xy((<span class="op">-</span>a, <span class="dv">0</span>))</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>F1, F2 <span class="op">=</span> a_xy((c, <span class="dv">0</span>)), a_xy((<span class="op">-</span>c, <span class="dv">0</span>))</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Asíntotas en (x, y) mediante la rotación inversa</span></span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>u_xy <span class="op">=</span> x <span class="op">*</span> sp.cos(theta) <span class="op">+</span> y <span class="op">*</span> sp.sin(theta)</span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>v_xy <span class="op">=</span> <span class="op">-</span>x <span class="op">*</span> sp.sin(theta) <span class="op">+</span> y <span class="op">*</span> sp.cos(theta)</span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>asintota_1 <span class="op">=</span> sp.solve(v_xy <span class="op">-</span> (b <span class="op">/</span> a) <span class="op">*</span> u_xy, y)[<span class="dv">0</span>]</span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>asintota_2 <span class="op">=</span> sp.solve(v_xy <span class="op">+</span> (b <span class="op">/</span> a) <span class="op">*</span> u_xy, y)[<span class="dv">0</span>]</span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"c = </span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">, e = </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Vértices en (x, y):"</span>, V1, V2)</span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Focos en (x, y):"</span>, F1, F2)</span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Asíntotas en (x, y): y ="</span>, asintota_1, <span class="st">" y  y ="</span>, asintota_2)</span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Comprobación de que los vértices cumplen la ecuación original</span></span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(ecuacion.subs({x: V1[<span class="dv">0</span>], y: V1[<span class="dv">1</span>]})) <span class="op">==</span> <span class="dv">0</span></span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(ecuacion.subs({x: V2[<span class="dv">0</span>], y: V2[<span class="dv">1</span>]})) <span class="op">==</span> <span class="dv">0</span></span>
-<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Comprobación de vértices en la ecuación original: correcta."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="dadf870e" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> sp.Integer(<span class="dv">4</span>), sp.Integer(<span class="dv">2</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> sp.sqrt(a<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> b<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> c <span class="op">/</span> a</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> sp.Matrix([</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    [sp.cos(theta), <span class="op">-</span>sp.sin(theta)],</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    [sp.sin(theta),  sp.cos(theta)]</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> a_xy(punto):</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Convierte un punto de coordenadas (u, v) a (x, y)."""</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">tuple</span>(sp.simplify(R <span class="op">*</span> sp.Matrix(punto)))</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>V1, V2 <span class="op">=</span> a_xy((a, <span class="dv">0</span>)), a_xy((<span class="op">-</span>a, <span class="dv">0</span>))</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>F1, F2 <span class="op">=</span> a_xy((c, <span class="dv">0</span>)), a_xy((<span class="op">-</span>c, <span class="dv">0</span>))</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Asíntotas en (x, y) mediante la rotación inversa</span></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>u_xy <span class="op">=</span> x <span class="op">*</span> sp.cos(theta) <span class="op">+</span> y <span class="op">*</span> sp.sin(theta)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>v_xy <span class="op">=</span> <span class="op">-</span>x <span class="op">*</span> sp.sin(theta) <span class="op">+</span> y <span class="op">*</span> sp.cos(theta)</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>asintota_1 <span class="op">=</span> sp.solve(v_xy <span class="op">-</span> (b <span class="op">/</span> a) <span class="op">*</span> u_xy, y)[<span class="dv">0</span>]</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>asintota_2 <span class="op">=</span> sp.solve(v_xy <span class="op">+</span> (b <span class="op">/</span> a) <span class="op">*</span> u_xy, y)[<span class="dv">0</span>]</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"c = </span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">, e = </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Vértices en (x, y):"</span>, V1, V2)</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Focos en (x, y):"</span>, F1, F2)</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Asíntotas en (x, y): y ="</span>, asintota_1, <span class="st">" y  y ="</span>, asintota_2)</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Comprobación de que los vértices cumplen la ecuación original</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(ecuacion.subs({x: V1[<span class="dv">0</span>], y: V1[<span class="dv">1</span>]})) <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sp.simplify(ecuacion.subs({x: V2[<span class="dv">0</span>], y: V2[<span class="dv">1</span>]})) <span class="op">==</span> <span class="dv">0</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Comprobación de vértices en la ecuación original: correcta."</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>c = 2*sqrt(5), e = sqrt(5)/2
 Vértices en (x, y): (2*sqrt(2), 2*sqrt(2)) (-2*sqrt(2), -2*sqrt(2))

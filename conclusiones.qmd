@@ -39,6 +39,10 @@ La implementación de funciones en Python permitió automatizar diferentes etapa
 
 El uso de herramientas computacionales complementó los procedimientos algebraicos desarrollados en Geometría Analítica. Las representaciones gráficas en dos y tres dimensiones facilitaron la interpretación de la hipérbola y sus elementos geométricos, mientras que la simulación Monte Carlo permitió abordar la estimación numérica del área estudiada.
 
+La implementación de rutinas de graficación permitió visualizar la hipérbola rotada en su sistema coordenado original, mostrando claramente sus vértices, focos, centro y asíntotas, validando geométricamente el ajuste del modelo analítico.
+
+Asimismo, la simulación numérica basada en el método de Monte Carlo ofreció un enfoque probabilístico para estimar propiedades geométricas, como el área acotada, permitiendo observar la convergencia y el comportamiento del algoritmo computacional.
+
 En conjunto, el proyecto permitió relacionar los procedimientos matemáticos con su implementación computacional, mostrando cómo diferentes herramientas pueden utilizarse para analizar, representar y verificar una misma expresión algebraica.
 
 ## Distribución del trabajo
@@ -64,6 +68,5 @@ El proyecto se desarrolló mediante la colaboración de los cuatro integrantes d
 - Plotly Technologies Inc. (s. f.). *Plotly Python Graphing Library*. https://plotly.com/python/
 
 - Quarto. (s. f.). *Quarto Documentation*. https://quarto.org/docs/
-
 
 - Coss, E., & Peruyero, H. (2026). *Atlas de cónicas: equipo de ejemplo*. Proyecto integrador, Taller de Cómputo, ENES Juriquilla, UNAM. https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/ejemplos/proyecto-conicas-ejemplo/docs/index.html

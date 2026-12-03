@@ -1,29 +1,38 @@
 ---
 title: "Visualización y comprobación geométrica"
 jupyter: python3
+number-sections: true
+format:
+  html:
+    code-fold: false
+    code-tools: false
+    html-math-method: katex
+    smooth-scroll: true
 ---
 
-## 1. Matriz de rotación y parametrización
+En esta página retomamos los resultados de [Análisis algebraico](analisis.qmd) para construir la matriz de rotación (@sec-rotacion), comprobar algebraica y numéricamente la ecuación en coordenadas prima $(u', v')$ (@sec-comprobacion-rotacion), graficar la hipérbola en 2D (@fig-conica-2d), resumir todas las validaciones (@tbl-comprobaciones) y mostrar la superficie en 3D (@fig-conica-3d).
 
-Para quitar el término $xy$ de la ecuación $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$, rotamos los ejes un ángulo $\theta$. En Geometría Analítica vimos que las coordenadas originales $(x, y)$ y las rotadas $(u, v)$ se relacionan por:
+## Matriz de rotación y parametrización {#sec-rotacion}
+
+Para quitar el término $xy$ de la ecuación general $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$, rotamos los ejes un ángulo $\theta$ hacia un nuevo sistema coordenado $(u', v')$. Las ecuaciones directa e inversa de rotación son:
 
 $$
 \begin{aligned}
-x &= u\cos\theta - v\sin\theta \\
-y &= u\sin\theta + v\cos\theta
+x &= u'\cos\theta - v'\sin\theta, & u' &= x\cos\theta + y\sin\theta \\
+y &= u'\sin\theta + v'\cos\theta, & v' &= -x\sin\theta + y\cos\theta
 \end{aligned}
-$$
+$$ {#eq-cambio-coord}
 
-Si escribimos $(u, v)$ como vector columna y multiplicamos fila por columna con la matriz de rotación $R(\theta)$, salen exactamente esas dos ecuaciones:
+Si escribimos $(u', v')$ como vector columna y multiplicamos fila por columna con la matriz de rotación $R(\theta)$, obtenemos la forma matricial:
 
 $$
 \begin{pmatrix} x \\ y \end{pmatrix} =
 \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}
-\begin{pmatrix} u \\ v \end{pmatrix} =
-\begin{pmatrix} u\cos\theta - v\sin\theta \\ u\sin\theta + v\cos\theta \end{pmatrix}
-$$
+\begin{pmatrix} u' \\ v' \end{pmatrix} =
+\begin{pmatrix} u'\cos\theta - v'\sin\theta \\ u'\sin\theta + v'\cos\theta \end{pmatrix}
+$$ {#eq-matriz-rotacion}
 
-Lo verificamos con SymPy:
+Construimos simbólicamente $R(\theta)$ y verificamos el producto matricial en SymPy:
 
 ```{python}
 import sympy as sp
@@ -31,32 +40,32 @@ import numpy as np
 import matplotlib.pyplot as plt
 from funciones import angulo_rotacion, matriz_rotacion
 import plotly.graph_objects as go
-from IPython.display import display
 
-theta_sym, u_sym, v_sym = sp.symbols('theta u v', real=True)
+theta_sym, u_p, v_p = sp.symbols("theta u' v'", real=True)
 R_sym = sp.Matrix([
     [sp.cos(theta_sym), -sp.sin(theta_sym)],
     [sp.sin(theta_sym),  sp.cos(theta_sym)]
 ])
-vec_uv = sp.Matrix([u_sym, v_sym])
+vec_uv = sp.Matrix([u_p, v_p])
 producto = R_sym * vec_uv
 
-display(producto)
+print("x =", producto[0])
+print("y =", producto[1])
 ```
 
-Para nuestra ecuación $3x^2 - 10xy + 3y^2 + 32 = 0$, tenemos $A = C = 3$. Como $A - C = 0$, el denominador de $\tan(2\theta) = \frac{B}{A - C}$ es cero; entonces $2\theta = \frac{\pi}{2}$ y rotamos $\theta = \frac{\pi}{4}$ ($45^\circ$). En el sistema $(u, v)$, la ecuación canónica queda como $\frac{u^2}{16} - \frac{v^2}{4} = 1$, con $a = 4$ y $b = 2$.
+Para nuestra ecuación $3x^2 - 10xy + 3y^2 + 32 = 0$, tenemos $A = C = 3$. Como $A - C = 0$, el denominador de $\tan(2\theta) = \frac{B}{A - C}$ es cero; entonces $2\theta = \frac{\pi}{2}$ y rotamos $\theta = \frac{\pi}{4}$ ($45^\circ$). En el sistema rotado $(u', v')$, la forma canónica queda como $\frac{(u')^2}{16} - \frac{(v')^2}{4} = 1$, con $a = 4$ y $b = 2$.
 
-Parametrizamos ambas ramas con $u = \pm a\cosh t$ y $v = b\sinh t$, las giramos con $R(\pi/4)$ en NumPy y sustituimos los puntos en la ecuación original:
+Parametrizamos ambas ramas en $(u', v')$ con $u' = \pm a\cosh t$ y $v' = b\sinh t$, y las transformamos al plano original $(x, y)$ mediante $R(\pi/4)$:
 
 ```{python}
-A, B, C, F = 3, -10, 3, 32
+A, B, C, D, E, F = 3, -10, 3, 0, 0, 32
 theta = angulo_rotacion(A, B, C)
 R = matriz_rotacion(theta)
 
 a, b = 4.0, 2.0
 t = np.linspace(-2.0, 2.0, 400)
 
-# Ramas en el sistema rotado (u, v)
+# Ramas en el sistema rotado (u', v')
 uv_der = np.vstack([a * np.cosh(t), b * np.sinh(t)])
 uv_izq = np.vstack([-a * np.cosh(t), b * np.sinh(t)])
 
@@ -64,29 +73,135 @@ uv_izq = np.vstack([-a * np.cosh(t), b * np.sinh(t)])
 xy_der = R @ uv_der
 xy_izq = R @ uv_izq
 
-def eval_conica(xy):
-    x, y = xy[0], xy[1]
-    return A * x**2 + B * x * y + C * y**2 + F
-
-error_max = max(
-    np.max(np.abs(eval_conica(xy_der))),
-    np.max(np.abs(eval_conica(xy_izq)))
-)
 print(f"Ángulo de rotación: {float(theta):.6f} rad (45°)")
-print(f"Error máximo al sustituir: {error_max:.2e}")
+print(f"Puntos generados por rama: {len(t)} (total: {2 * len(t)})")
 ```
 
-El error máximo es del orden de $10^{-14}$, que corresponde solo al redondeo numérico de la computadora. Esto confirma que usar $\theta = \frac{\pi}{4}$ para el caso $A = C$ lleva la forma canónica exactamente sobre la hipérbola original.
+En la @sec-comprobacion-rotacion validamos algebraica y numéricamente esta transformación.
 
 ---
 
-## 2. Visualización 2D en el plano original
+## Comprobación de la rotación {#sec-comprobacion-rotacion}
 
-En la @fig-conica-2d graficamos la hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$ junto con los ejes rotados $(u, v)$, los vértices, los focos y las asíntotas ($y = 3x$ y $y = \frac{1}{3}x$).
+Al aplicar el cambio de coordenadas de @eq-cambio-coord, la ecuación cuadrática general se transforma en el sistema $(u', v')$ como:
+
+$$
+A'(u')^2 + B'u'v' + C'(v')^2 + D'u' + E'v' + F' = 0
+$$ {#eq-general-prima}
+
+Sustituimos $\theta = \frac{\pi}{4}$ ($\cos\frac{\pi}{4} = \sin\frac{\pi}{4} = \frac{\sqrt{2}}{2}$) en @eq-cambio-coord para obtener las relaciones directa e inversa entre $(x, y)$ y $(u', v')$:
+
+$$
+x = \frac{u' - v'}{\sqrt{2}}, \qquad y = \frac{u' + v'}{\sqrt{2}} \qquad \Longleftrightarrow \qquad u' = \frac{x + y}{\sqrt{2}}, \qquad v' = \frac{-x + y}{\sqrt{2}}
+$$ {#eq-sustitucion-45}
+
+Al reemplazar $x$ y $y$ en $3x^2 - 10xy + 3y^2 + 32 = 0$ y simplificar, el término cruzado $u'v'$ se cancela:
+
+$$
+\begin{aligned}
+3\left(\frac{u' - v'}{\sqrt{2}}\right)^2 - 10\left(\frac{u' - v'}{\sqrt{2}}\right)\left(\frac{u' + v'}{\sqrt{2}}\right) + 3\left(\frac{u' + v'}{\sqrt{2}}\right)^2 + 32 &= 0 \\
+\frac{3}{2}\big((u')^2 - 2u'v' + (v')^2\big) - 5\big((u')^2 - (v')^2\big) + \frac{3}{2}\big((u')^2 + 2u'v' + (v')^2\big) + 32 &= 0 \\
+\left(\frac{3}{2} - 5 + \frac{3}{2}\right)(u')^2 + (-3 + 3)u'v' + \left(\frac{3}{2} + 5 + \frac{3}{2}\right)(v')^2 + 32 &= 0 \\
+-2(u')^2 + 8(v')^2 + 32 &= 0 \\
+\frac{(u')^2}{16} - \frac{(v')^2}{4} &= 1
+\end{aligned}
+$$ {#eq-rotada-uv}
+
+Verificamos los coeficientes prima $A'$, $B'$, $C'$, $D'$, $E'$, $F'$ directamente con las fórmulas de rotación:
+
+$$
+\begin{aligned}
+A' &= A\cos^2\theta + B\sin\theta\cos\theta + C\sin^2\theta = 3\left(\tfrac{1}{2}\right) - 10\left(\tfrac{1}{2}\right) + 3\left(\tfrac{1}{2}\right) = -2 \\
+B' &= (C - A)\sin(2\theta) + B\cos(2\theta) = (3 - 3)(1) + (-10)(0) = 0 \\
+C' &= A\sin^2\theta - B\sin\theta\cos\theta + C\cos^2\theta = 3\left(\tfrac{1}{2}\right) + 10\left(\tfrac{1}{2}\right) + 3\left(\tfrac{1}{2}\right) = 8 \\
+D' &= D\cos\theta + E\sin\theta = 0, \qquad E' = -D\sin\theta + E\cos\theta = 0, \qquad F' = F = 32
+\end{aligned}
+$$ {#eq-coef-primos}
+
+Además, la matriz de @eq-matriz-rotacion es ortogonal ($R(\theta)^T R(\theta) = I$, $\det(R(\theta)) = 1$) y conserva los invariantes de rotación:
+
+$$
+\begin{aligned}
+A + C &= A' + C' = 6 \\
+B^2 - 4AC &= (B')^2 - 4A'C' = 64
+\end{aligned}
+$$ {#eq-invariantes}
+
+Comprobamos todo lo anterior en Python de forma simbólica y sobre los $800$ puntos generados en la @sec-rotacion:
+
+```{python}
+# 1. Ortogonalidad de la matriz de rotación
+identidad = sp.simplify(R_sym.T * R_sym)
+det_R = sp.simplify(R_sym.det())
+assert identidad == sp.eye(2)
+assert det_R == 1
+
+# 2. Sustitución simbólica con theta = pi/4 y extracción de A', B', C'
+theta_val = sp.pi / 4
+x_rot = producto[0].subs(theta_sym, theta_val)
+y_rot = producto[1].subs(theta_sym, theta_val)
+ecuacion_rotada = sp.simplify(sp.expand(3 * x_rot**2 - 10 * x_rot * y_rot + 3 * y_rot**2 + 32))
+canonica = sp.expand((ecuacion_rotada - 32) / (-32))
+
+poly_rot = sp.Poly(ecuacion_rotada, u_p, v_p)
+A_p = poly_rot.coeff_monomial(u_p**2)
+B_p = poly_rot.coeff_monomial(u_p * v_p)
+C_p = poly_rot.coeff_monomial(v_p**2)
+F_p = poly_rot.coeff_monomial(1)
+
+# Verificación con fórmulas directas de A', B', C'
+A_p_form = sp.simplify(A * sp.cos(theta_val)**2 + B * sp.sin(theta_val) * sp.cos(theta_val) + C * sp.sin(theta_val)**2)
+B_p_form = sp.simplify((C - A) * sp.sin(2 * theta_val) + B * sp.cos(2 * theta_val))
+C_p_form = sp.simplify(A * sp.sin(theta_val)**2 - B * sp.sin(theta_val) * sp.cos(theta_val) + C * sp.cos(theta_val)**2)
+
+assert (A_p, B_p, C_p, F_p) == (A_p_form, B_p_form, C_p_form, F)
+assert B_p == 0
+assert (A + C) == (A_p + C_p)
+assert (B**2 - 4 * A * C) == (B_p**2 - 4 * A_p * C_p)
+
+# 3. Comprobación numérica: ecuación original, rotación inversa y conservación de normas
+def eval_conica(xy):
+    x_val, y_val = xy[0], xy[1]
+    return A * x_val**2 + B * x_val * y_val + C * y_val**2 + F
+
+error_ecuacion = max(
+    np.max(np.abs(eval_conica(xy_der))),
+    np.max(np.abs(eval_conica(xy_izq)))
+)
+
+R_inv = R.T
+error_inversa = max(
+    np.max(np.abs(R_inv @ xy_der - uv_der)),
+    np.max(np.abs(R_inv @ xy_izq - uv_izq))
+)
+
+error_normas = max(
+    np.max(np.abs(np.linalg.norm(xy_der, axis=0) - np.linalg.norm(uv_der, axis=0))),
+    np.max(np.abs(np.linalg.norm(xy_izq, axis=0) - np.linalg.norm(uv_izq, axis=0)))
+)
+
+print(f"Ortogonalidad (R^T R = I): {identidad == sp.eye(2)} | det(R) = {det_R}")
+print(f"Coeficientes prima: A' = {A_p}, B' = {B_p}, C' = {C_p}, F' = {F_p}")
+print(f"Ecuación rotada en (u', v'): {ecuacion_rotada} = 0")
+print(f"Forma canónica en (u', v'): {canonica} = 1")
+print(f"Invariante A + C = A' + C': {A + C} == {A_p + C_p}")
+print(f"Invariante discriminante: {B**2 - 4*A*C} == {B_p**2 - 4*A_p*C_p}")
+print(f"Error máximo en ecuación original: {error_ecuacion:.2e}")
+print(f"Error máximo en rotación inversa R^T(x, y) = (u', v'): {error_inversa:.2e}")
+print(f"Error máximo en conservación de distancias al origen: {error_normas:.2e}")
+```
+
+Todos los resultados coinciden exactamente en el cálculo simbólico y tienen errores del orden de $10^{-14}$ a $10^{-15}$ en el cálculo numérico. El resumen completo de estas pruebas aparece en la @tbl-comprobaciones, y su interpretación geométrica en el plano se muestra a continuación en la @fig-conica-2d.
+
+---
+
+## Visualización 2D en el plano original {#sec-viz-2d}
+
+Graficamos la hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$ junto con los ejes rotados $(u', v')$ validados en la @sec-comprobacion-rotacion, los vértices, los focos y las asíntotas ($y = 3x$ y $y = \frac{1}{3}x$):
 
 ```{python}
 #| label: fig-conica-2d
-#| fig-cap: "Hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$ con ejes rotados $(u, v)$, vértices, focos y asíntotas."
+#| fig-cap: "Hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$ con ejes rotados $(u', v')$, vértices, focos y asíntotas."
 
 # Tipografía estilo LaTeX (Computer Modern)
 plt.rcParams['mathtext.fontset'] = 'cm'
@@ -94,7 +209,7 @@ plt.rcParams['font.family'] = 'serif'
 
 c = np.sqrt(a**2 + b**2)  # c = 2*sqrt(5)
 
-# Vértices y focos transformados a (x, y)
+# Vértices y focos transformados de (u', v') a (x, y)
 vertices_uv = np.array([[a, -a], [0.0, 0.0]])
 focos_uv = np.array([[c, -c], [0.0, 0.0]])
 vertices_xy = R @ vertices_uv
@@ -109,26 +224,26 @@ fig, ax = plt.subplots(figsize=(7.2, 7.2))
 
 # Hipérbola
 ax.contour(X, Y, Z, levels=[0], colors='#1b365d', linewidths=1.5)
-ax.plot([], [], color='#1b365d', linewidth=1.5, label='Hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$')
+ax.plot([], [], color='#1b365d', linewidth=1.5, label=r'Hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$')
 
 # Ejes x, y
 ax.axhline(0, color='#999999', linewidth=0.6)
 ax.axvline(0, color='#999999', linewidth=0.6)
 
-# Ejes rotados u, v
+# Ejes rotados u', v'
 eje_u = R @ np.array([[-lim, lim], [0, 0]])
 eje_v = R @ np.array([[0, 0], [-lim, lim]])
-ax.plot(eje_u[0], eje_u[1], '--', color='#333333', linewidth=0.9, label='Eje focal $u$ ($\\theta = 45^\\circ$)')
-ax.plot(eje_v[0], eje_v[1], '-.', color='#666666', linewidth=0.9, label='Eje conjugado $v$ ($135^\\circ$)')
+ax.plot(eje_u[0], eje_u[1], '--', color='#333333', linewidth=0.9, label=r"Eje focal $u'$ ($\theta = 45^\circ$)")
+ax.plot(eje_v[0], eje_v[1], '-.', color='#666666', linewidth=0.9, label=r"Eje conjugado $v'$ ($135^\circ$)")
 
 # Asíntotas: y = 3x y y = (1/3)x
 x_asint = np.linspace(-lim, lim, 200)
-ax.plot(x_asint, 3 * x_asint, ':', color='#7a1c1c', linewidth=1.0, label='Asíntotas ($y = 3x$, $y = \\frac{1}{3}x$)')
+ax.plot(x_asint, 3 * x_asint, ':', color='#7a1c1c', linewidth=1.0, label=r'Asíntotas ($y = 3x$, $y = \frac{1}{3}x$)')
 ax.plot(x_asint, (1/3) * x_asint, ':', color='#7a1c1c', linewidth=1.0)
 
 # Vértices y focos (puntos circulares discretos)
-ax.scatter(vertices_xy[0], vertices_xy[1], color='#111111', zorder=5, s=18, label='Vértices $V_1, V_2$')
-ax.scatter(focos_xy[0], focos_xy[1], facecolors='white', edgecolors='#111111', linewidths=1.0, zorder=6, s=22, label='Focos $F_1, F_2$')
+ax.scatter(vertices_xy[0], vertices_xy[1], color='#111111', zorder=5, s=18, label=r'Vértices $V_1, V_2$')
+ax.scatter(focos_xy[0], focos_xy[1], facecolors='white', edgecolors='#111111', linewidths=1.0, zorder=6, s=22, label=r'Focos $F_1, F_2$')
 
 ax.set_xlim(-lim, lim)
 ax.set_ylim(-lim, lim)
@@ -145,15 +260,15 @@ plt.show()
 
 ---
 
-## 3. Comprobación del lugar geométrico
+## Comprobación del lugar geométrico {#sec-lugar-geometrico}
 
 Por definición, una hipérbola es el conjunto de puntos $P(x, y)$ donde el valor absoluto de la diferencia de sus distancias a los focos $F_1$ y $F_2$ siempre vale $2a$:
 
 $$
 \left| d(P, F_1) - d(P, F_2) \right| = 2a
-$$
+$$ {#eq-lugar-geometrico}
 
-Como $a = 4$, esa diferencia debe dar $2a = 8$. Lo comprobamos con los $800$ puntos generados en ambas ramas:
+Como $a = 4$, esa diferencia debe dar $2a = 8$. Lo comprobamos con los $800$ puntos generados en la @sec-rotacion y los focos ubicados en la @fig-conica-2d:
 
 ```{python}
 puntos_xy = np.hstack([xy_der, xy_izq]).T
@@ -176,22 +291,35 @@ print(f"Error máximo respecto a 2a: {error_lugar:.2e}")
 print(f"¿Se cumple en todos los puntos?: {cumple_lugar}")
 ```
 
-En todos los puntos evaluados la diferencia se mantiene igual a $8$ con un error máximo de orden $10^{-15}$, así que se cumple la definición de la hipérbola como lugar geométrico.
+En todos los puntos evaluados la diferencia se mantiene igual a $8$ con un error máximo de orden $10^{-15}$. A continuación se consolidan tanto estas mediciones como las pruebas de la @sec-comprobacion-rotacion:
 
+| Comprobación | Propiedad verificada | Resultado obtenido |
+| :--- | :--- | :--- |
+| Ortogonalidad de $R(\theta)$ | $R^T R = I$ y $\det(R) = 1$ | Exacta (simbólica) |
+| Coeficientes prima | $A' = -2,\; B' = 0,\; C' = 8,\; F' = 32$ | $-2(u')^2 + 8(v')^2 + 32 = 0$ |
+| Forma canónica en $(u', v')$ | División entre $-32$ | $\dfrac{(u')^2}{16} - \dfrac{(v')^2}{4} = 1$ |
+| Invariantes de rotación | $A+C = A'+C' = 6$ y $\Delta = 64$ | Exactos en ambos sistemas |
+| Evaluación y rotación inversa | $F(x,y) = 0$ y $R^T(x,y) = (u',v')$ | Error máximo $\sim 10^{-14}$ |
+| Lugar geométrico | $\left| d(P, F_1) - d(P, F_2) \right| = 8$ | Error máximo $\sim 10^{-15}$ |
+
+: Resumen de comprobaciones de rotación y lugar geométrico. {#tbl-comprobaciones}
 
 ---
 
-## 4. La cónica en 3D
+## La cónica en 3D {#sec-conica-3d}
 
-La hipérbola es la curva de nivel $z=0$ de la superficie:
+La hipérbola graficada en la @fig-conica-2d (cuya forma canónica en $(u', v')$ obtuvimos en @eq-rotada-uv) corresponde a la curva de nivel $z = 0$ de la superficie:
 
 $$
-z=3x^2-10xy+3y^2+32
-$$
+z = 3x^2 - 10xy + 3y^2 + 32
+$$ {#eq-superficie-3d}
 
-Podemos observar su intersección con el plano horizontal $z=0$ mediante una gráfica tridimensional interactiva.
+Podemos explorar su intersección con el plano horizontal $z = 0$ mediante la siguiente gráfica tridimensional interactiva:
 
 ```{python}
+#| label: fig-conica-3d
+#| fig-cap: "Superficie $z = 3x^2 - 10xy + 3y^2 + 32$ e intersección de la hipérbola con el plano $z = 0$."
+
 # Generamos una cuadrícula de puntos
 xs = np.linspace(-12, 12, 60)
 Xs, Ys = np.meshgrid(xs, xs)
@@ -233,20 +361,16 @@ fig.add_trace(go.Surface(
 ))
 
 # Configuramos la gráfica
-
 fig.update_layout(
     title={
         "text": "La hipérbola como curva de nivel z = 0",
         "font": {"color": "#E5E7EB", "size": 20}
     },
     height=600,
-
     paper_bgcolor="#0B1020",
     font=dict(color="#E5E7EB"),
-
     scene={
         "bgcolor": "#0B1020",
-
         "xaxis": {
             "title": "x",
             "backgroundcolor": "#111827",
@@ -255,7 +379,6 @@ fig.update_layout(
             "color": "#E5E7EB",
             "showbackground": True
         },
-
         "yaxis": {
             "title": "y",
             "backgroundcolor": "#111827",
@@ -264,7 +387,6 @@ fig.update_layout(
             "color": "#E5E7EB",
             "showbackground": True
         },
-
         "zaxis": {
             "title": "z",
             "backgroundcolor": "#111827",
@@ -276,12 +398,10 @@ fig.update_layout(
     }
 )
 
-
 # Dibujamos explícitamente la hipérbola en el plano z = 0
 t = np.linspace(-1.5, 1.5, 200)
 
 for signo in [1, -1]:
-
     q = signo * 4 * np.cosh(t)
     p = 2 * np.sinh(t)
 
@@ -296,7 +416,8 @@ for signo in [1, -1]:
         mode="lines",
         line=dict(color="#22D3EE", width=7),
         name="Hipérbola",
-showlegend=(signo == 1)
+        showlegend=(signo == 1)
     ))
+
 fig.show()
 ```

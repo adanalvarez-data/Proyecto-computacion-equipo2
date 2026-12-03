@@ -2,10 +2,10 @@
 title: "Atlas de cónicas: $3x^2 - 10xy + 3y^2 + 32 = 0$"
 subtitle: "Proyecto Integrador · Geometría Analítica y Taller de Cómputo · ENES Juriquilla, UNAM"
 author:
-  - Adán 
+  - Adán Álvarez
   - Paulina Nava
-  - Citlalli
-  - Xóchitl 
+  - Citlalli Bocanegra
+  - Xóchitl Sánchez
 date: "2026-12-03"
 ---
 

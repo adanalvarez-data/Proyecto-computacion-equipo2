@@ -1,14 +1,72 @@
+
 ---
 title: "Conclusiones y referencias"
 ---
 
-## Conclusiones del Análisis Algebraico y Computacional
+## Conclusiones del análisis algebraico y computacional
 
-1. **Identificación y naturaleza de la cónica:** A través del cálculo del discriminante ($\Delta = B^2 - 4AC = 64 > 0$), se comprobó analítica y programáticamente que la ecuación general $3x^2 - 10xy + 3y^2 + 32 = 0$ describe una **hipérbola** rotada respecto a los ejes cartesianos estándar.
+### Identificación y naturaleza de la cónica
 
-2. **Eliminación del término cruzado mediante rotación de ejes:** Dado que los coeficientes cuadráticos son iguales ($A = C = 3$), una rotación rígida de $\theta = \frac{\pi}{4}$ rad ($45^\circ$) elimina por completo el término mixto $xy$. Esto transforma la expresión original en su forma canónica $\frac{u^2}{16} - \frac{v^2}{4} = 1$, revelando sus parámetros geométricos ($a = 4$, $b = 2$, $c = 2\sqrt{5}$) y excentricidad ($e = \frac{\sqrt{5}}{2}$).
+A través del cálculo del discriminante, se comprobó analítica y programáticamente que la ecuación general
 
-3. **Recuperación de elementos en el sistema original $(x, y)$:** Mediante la transformación inversa aplicada con matrices de rotación, se determinaron las coordenadas exactas en el plano original: vértices en $(\pm 2\sqrt{2}, \pm 2\sqrt{2})$, focos en $(\pm \sqrt{10}, \pm \sqrt{10})$, eje focal sobre la recta $y = x$ y asíntotas en $y = 3x$ e $y = \frac{1}{3}x$.
+$$
+3x^2 - 10xy + 3y^2 + 32 = 0
+$$
 
-4. **Validación entre el cálculo simbólico y numérico:** La modularización en `funciones.py` usando `SymPy` para el álgebra simbólica y `NumPy` para matrices permitió automatizar el análisis. Las pruebas unitarias (`assert`) y la sustitución directa de los vértices en la ecuación original confirmaron la exactitud matemática del modelo.
- 
+describe una **hipérbola** rotada respecto a los ejes cartesianos estándar. El valor positivo del discriminante permite identificar su naturaleza y establecer la clasificación correspondiente.
+
+### Eliminación del término cruzado mediante rotación de ejes
+
+Dado que los coeficientes cuadráticos son iguales ($A=C=3$), se aplicó una rotación de ejes de $\theta=\frac{\pi}{4}$ rad ($45^\circ$), con la cual se eliminó el término mixto $xy$. Como resultado, se obtuvo la forma canónica:
+
+$$
+\frac{u^2}{16}-\frac{v^2}{4}=1
+$$
+
+Esta representación permitió identificar sus parámetros geométricos: semieje transverso $a=4$, semieje conjugado $b=2$, distancia focal $c=2\sqrt{5}$ y excentricidad $e=\frac{\sqrt{5}}{2}$.
+
+### Recuperación de los elementos geométricos en el sistema original
+
+Mediante la transformación inversa y las matrices de rotación, se determinaron las coordenadas de los principales elementos de la hipérbola en el sistema original $(x,y)$. Los vértices se encuentran en $(2\sqrt{2},2\sqrt{2})$ y $(-2\sqrt{2},-2\sqrt{2})$, mientras que los focos se ubican en $(\sqrt{10},\sqrt{10})$ y $(-\sqrt{10},-\sqrt{10})$.
+
+Asimismo, se identificó que el eje focal se encuentra sobre la recta $y=x$ y que las asíntotas corresponden a las rectas $y=3x$ e $y=\frac{1}{3}x$.
+
+### Validación entre el cálculo simbólico y numérico
+
+La implementación de funciones en Python permitió automatizar diferentes etapas del análisis matemático. Se utilizaron herramientas como SymPy para las operaciones algebraicas simbólicas y NumPy para las transformaciones matriciales. Las pruebas de verificación mediante `assert` y la sustitución de los vértices en la ecuación original permitieron comprobar la consistencia de los resultados obtenidos.
+
+### Integración de las herramientas computacionales
+
+El uso de herramientas computacionales complementó los procedimientos algebraicos desarrollados en Geometría Analítica. Las representaciones gráficas en dos y tres dimensiones facilitaron la interpretación de la hipérbola y sus elementos geométricos, mientras que la simulación Monte Carlo permitió abordar la estimación numérica del área estudiada.
+
+La implementación de rutinas de graficación permitió visualizar la hipérbola rotada en su sistema coordenado original, mostrando claramente sus vértices, focos, centro y asíntotas, validando geométricamente el ajuste del modelo analítico.
+
+Asimismo, la simulación numérica basada en el método de Monte Carlo ofreció un enfoque probabilístico para estimar propiedades geométricas, como el área acotada, permitiendo observar la convergencia y el comportamiento del algoritmo computacional.
+
+En conjunto, el proyecto permitió relacionar los procedimientos matemáticos con su implementación computacional, mostrando cómo diferentes herramientas pueden utilizarse para analizar, representar y verificar una misma expresión algebraica.
+
+## Distribución del trabajo
+
+El proyecto se desarrolló mediante la colaboración de los cuatro integrantes del equipo, quienes participaron en diferentes etapas del análisis y la implementación computacional.
+
+- **Adán Álvarez:** desarrollo de la matriz de rotación, parametrización de la cónica, visualización bidimensional mediante Matplotlib y comprobación numérica de los focos.
+
+- **Paulina Nava:** desarrollo de la simulación Monte Carlo para la estimación del área, elaboración de la gráfica de convergencia y error, e incorporación de la visualización tridimensional mediante Plotly.
+
+- **Citlalli:** participación en el desarrollo del análisis algebraico, implementación y pruebas de las funciones en Python, y elaboración de la documentación correspondiente.
+
+- **Xóchitl:** participación en el desarrollo del análisis algebraico, implementación y pruebas de las funciones en Python, y elaboración de la documentación correspondiente.
+
+## Referencias
+
+- SymPy Development Team. (s. f.). *SymPy Documentation*. https://docs.sympy.org/latest/
+
+- NumPy Developers. (s. f.). *NumPy Documentation*. https://numpy.org/doc/
+
+- Matplotlib Development Team. (s. f.). *Matplotlib Documentation*. https://matplotlib.org/stable/
+
+- Plotly Technologies Inc. (s. f.). *Plotly Python Graphing Library*. https://plotly.com/python/
+
+- Quarto. (s. f.). *Quarto Documentation*. https://quarto.org/docs/
+
+- Coss, E., & Peruyero, H. (2026). *Atlas de cónicas: equipo de ejemplo*. Proyecto integrador, Taller de Cómputo, ENES Juriquilla, UNAM. https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/ejemplos/proyecto-conicas-ejemplo/docs/index.html

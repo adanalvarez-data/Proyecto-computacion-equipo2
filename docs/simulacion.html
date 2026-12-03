@@ -238,7 +238,7 @@ window.Quarto = {
 
 <p>En este apartado calcularemos el área de una región de nuestra hipérbola mediante el método de Monte Carlo.</p>
 <p>Instalación de programas:</p>
-<div id="1bb5f4fe" class="cell" data-execution_count="1">
+<div id="d8cb6737" class="cell" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
@@ -262,7 +262,7 @@ window.Quarto = {
 <p>Por lo tanto, el área está dada por:</p>
 <p><span class="math display">\[A=\int_{-1}^{1}
 \left(2\sqrt{5}-4\sqrt{1+\frac{v^2}{4}}\right)dv\]</span></p>
-<div id="075f66d7" class="cell" data-execution_count="2">
+<div id="e5093b2b" class="cell" data-execution_count="2">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Definimos nuestra variable</span></span>
@@ -301,7 +301,7 @@ window.Quarto = {
 <p>Un punto <span class="math inline">\((u,v)\)</span> pertenece a la región cuando cumple:</p>
 <p><span class="math display">\[u\geq 4\sqrt{1+\frac{v^2}{4}}\]</span></p>
 <p>La estimación del área se obtiene mediante la proporción de puntos que caen dentro de la región.</p>
-<div id="c65c7899" class="cell" data-execution_count="3">
+<div id="e30a545a" class="cell" data-execution_count="3">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fijamos una semilla para reproducir los resultados</span></span>
@@ -347,7 +347,7 @@ Error absoluto: 0.0025911081438916295</code></pre>
 </div>
 <section id="visualización-de-los-puntos-aleatorios" class="level3">
 <h3 class="anchored" data-anchor-id="visualización-de-los-puntos-aleatorios">Visualización de los puntos aleatorios</h3>
-<div id="acfc0917" class="cell" data-execution_count="4">
+<div id="949572f5" class="cell" data-execution_count="4">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
@@ -396,7 +396,7 @@ Error absoluto: 0.0025911081438916295</code></pre>
 <h2 class="anchored" data-anchor-id="convergencia-del-error">3. Convergencia del error</h2>
 <p>Analizamos cómo cambia la aproximación del área al incrementar progresivamente la cantidad de puntos generados mediante el método de Monte Carlo.</p>
 <p>Para ello, calculamos el error absoluto respecto al valor exacto obtenido con SymPy.</p>
-<div id="11b92d4b" class="cell" data-execution_count="5">
+<div id="408018ed" class="cell" data-execution_count="5">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos la suma acumulada de puntos dentro de la región</span></span>

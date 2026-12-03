@@ -1,6 +1,11 @@
 ---
 title: "Visualización y comprobación geométrica"
 jupyter: python3
+format:
+  html:
+    code-fold: false
+    code-tools: false
+    html-math-method: katex
 ---
 
 ## 1. Matriz de rotación y parametrización
@@ -178,18 +183,17 @@ print(f"¿Se cumple en todos los puntos?: {cumple_lugar}")
 
 En todos los puntos evaluados la diferencia se mantiene igual a $8$ con un error máximo de orden $10^{-15}$, así que se cumple la definición de la hipérbola como lugar geométrico.
 
-
 ---
 
 ## 4. La cónica en 3D
 
-La hipérbola es la curva de nivel $z=0$ de la superficie:
+La hipérbola es la curva de nivel $z = 0$ de la superficie:
 
 $$
-z=3x^2-10xy+3y^2+32
+z = 3x^2 - 10xy + 3y^2 + 32
 $$
 
-Podemos observar su intersección con el plano horizontal $z=0$ mediante una gráfica tridimensional interactiva.
+Podemos observar su intersección con el plano horizontal $z = 0$ mediante una gráfica tridimensional interactiva.
 
 ```{python}
 # Generamos una cuadrícula de puntos
@@ -233,20 +237,16 @@ fig.add_trace(go.Surface(
 ))
 
 # Configuramos la gráfica
-
 fig.update_layout(
     title={
         "text": "La hipérbola como curva de nivel z = 0",
         "font": {"color": "#E5E7EB", "size": 20}
     },
     height=600,
-
     paper_bgcolor="#0B1020",
     font=dict(color="#E5E7EB"),
-
     scene={
         "bgcolor": "#0B1020",
-
         "xaxis": {
             "title": "x",
             "backgroundcolor": "#111827",
@@ -255,7 +255,6 @@ fig.update_layout(
             "color": "#E5E7EB",
             "showbackground": True
         },
-
         "yaxis": {
             "title": "y",
             "backgroundcolor": "#111827",
@@ -264,7 +263,6 @@ fig.update_layout(
             "color": "#E5E7EB",
             "showbackground": True
         },
-
         "zaxis": {
             "title": "z",
             "backgroundcolor": "#111827",
@@ -276,12 +274,10 @@ fig.update_layout(
     }
 )
 
-
 # Dibujamos explícitamente la hipérbola en el plano z = 0
 t = np.linspace(-1.5, 1.5, 200)
 
 for signo in [1, -1]:
-
     q = signo * 4 * np.cosh(t)
     p = 2 * np.sinh(t)
 
@@ -296,7 +292,8 @@ for signo in [1, -1]:
         mode="lines",
         line=dict(color="#22D3EE", width=7),
         name="Hipérbola",
-showlegend=(signo == 1)
+        showlegend=(signo == 1)
     ))
+
 fig.show()
 ```

@@ -139,8 +139,11 @@ plt.ylabel("u")
 plt.title("Simulación de puntos mediante Monte Carlo")
 plt.legend()
 plt.grid(alpha=0.3)
+
 plt.show()
 ```
+
+**Nota sobre la escala de la gráfica:** Se decidió conservar la proporción original de la gráfica, sin aplicar `set_aspect("equal")`, debido a que los intervalos de los ejes (u) y (v) son diferentes. Forzar una misma escala en ambos ejes provoca que la representación se comprima verticalmente, dificultando la visualización de los puntos de la simulación. Por ello, se priorizó una presentación que permitiera apreciar con mayor claridad la distribución de los puntos y la región analizada, sin alterar los datos ni los resultados obtenidos.
 
 ## 3. Convergencia del error
 
@@ -185,6 +188,8 @@ plt.show()
 
 ```
 
+**Nota sobre la visualización de la convergencia del error:** Se conservó la escala logarítmica en ambos ejes debido a la diferencia de órdenes de magnitud entre los valores representados. Las fluctuaciones observadas corresponden al comportamiento propio del método de Monte Carlo, cuyo error no disminuye de manera estrictamente monótona al aumentar el número de puntos generados. Por ello, se mantuvo la gráfica original para mostrar el comportamiento real del error absoluto y su tendencia general, sin modificar los datos obtenidos.
+
 ### Interpretación de los resultados
 
 La gráfica muestra el comportamiento del error absoluto conforme aumenta la cantidad de puntos generados mediante el método de Monte Carlo.
@@ -193,4 +198,4 @@ Se observa que el error presenta fluctuaciones debido a la naturaleza aleatoria 
 
 Al utilizar 100,000 puntos obtuvimos un área aproximada de 0.62503246, mientras que el valor exacto calculado mediante SymPy fue de 0.62244135. Esto produjo un error absoluto de 0.00259111.
 
-Por lo tanto, los resultados muestran que el método de Monte Carlo permite aproximar satisfactoriamente el área de la región estudiada. (Completa simulacion Monte Carlo)
+Por lo tanto, los resultados muestran que el método de Monte Carlo permite aproximar satisfactoriamente el área de la región estudiada.

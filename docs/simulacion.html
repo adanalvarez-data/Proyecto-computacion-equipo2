@@ -234,7 +234,7 @@ window.Quarto = {
 
 <p>En este apartado calcularemos el área de una región de nuestra hipérbola mediante el método de Monte Carlo.</p>
 <p>Instalación de programas:</p>
-<div id="baff0207" class="cell" data-execution_count="1">
+<div id="417fd42d" class="cell" data-execution_count="1">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
@@ -258,7 +258,7 @@ window.Quarto = {
 <p>Por lo tanto, el área está dada por:</p>
 <p><span class="math display">\[A=\int_{-1}^{1}
 \left(2\sqrt{5}-4\sqrt{1+\frac{v^2}{4}}\right)dv\]</span></p>
-<div id="c9a693d1" class="cell" data-execution_count="2">
+<div id="316baf34" class="cell" data-execution_count="2">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Definimos nuestra variable</span></span>
@@ -297,7 +297,7 @@ window.Quarto = {
 <p>Un punto <span class="math inline">\((u,v)\)</span> pertenece a la región cuando cumple:</p>
 <p><span class="math display">\[u\geq 4\sqrt{1+\frac{v^2}{4}}\]</span></p>
 <p>La estimación del área se obtiene mediante la proporción de puntos que caen dentro de la región.</p>
-<div id="f06e46a0" class="cell" data-execution_count="3">
+<div id="9dd6923a" class="cell" data-execution_count="3">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fijamos una semilla para reproducir los resultados</span></span>
@@ -343,7 +343,7 @@ Error absoluto: 0.0025911081438916295</code></pre>
 </div>
 <section id="visualización-de-los-puntos-aleatorios" class="level3">
 <h3 class="anchored" data-anchor-id="visualización-de-los-puntos-aleatorios">Visualización de los puntos aleatorios</h3>
-<div id="c3315d0c" class="cell" data-execution_count="4">
+<div id="1b72ab8e" class="cell" data-execution_count="4">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
@@ -376,7 +376,8 @@ Error absoluto: 0.0025911081438916295</code></pre>
 <span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Simulación de puntos mediante Monte Carlo"</span>)</span>
 <span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
 <span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -386,13 +387,14 @@ Error absoluto: 0.0025911081438916295</code></pre>
 </div>
 </div>
 </div>
+<p><strong>Nota sobre la escala de la gráfica:</strong> Se decidió conservar la proporción original de la gráfica, sin aplicar <code>set_aspect("equal")</code>, debido a que los intervalos de los ejes (u) y (v) son diferentes. Forzar una misma escala en ambos ejes provoca que la representación se comprima verticalmente, dificultando la visualización de los puntos de la simulación. Por ello, se priorizó una presentación que permitiera apreciar con mayor claridad la distribución de los puntos y la región analizada, sin alterar los datos ni los resultados obtenidos.</p>
 </section>
 </section>
 <section id="convergencia-del-error" class="level2">
 <h2 class="anchored" data-anchor-id="convergencia-del-error">3. Convergencia del error</h2>
 <p>Analizamos cómo cambia la aproximación del área al incrementar progresivamente la cantidad de puntos generados mediante el método de Monte Carlo.</p>
 <p>Para ello, calculamos el error absoluto respecto al valor exacto obtenido con SymPy.</p>
-<div id="b6cad4f8" class="cell" data-execution_count="5">
+<div id="606239c2" class="cell" data-execution_count="5">
 <details open="" class="code-fold">
 <summary>Código</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos la suma acumulada de puntos dentro de la región</span></span>
@@ -436,12 +438,13 @@ Error absoluto: 0.0025911081438916295</code></pre>
 </div>
 </div>
 </div>
+<p><strong>Nota sobre la visualización de la convergencia del error:</strong> Se conservó la escala logarítmica en ambos ejes debido a la diferencia de órdenes de magnitud entre los valores representados. Las fluctuaciones observadas corresponden al comportamiento propio del método de Monte Carlo, cuyo error no disminuye de manera estrictamente monótona al aumentar el número de puntos generados. Por ello, se mantuvo la gráfica original para mostrar el comportamiento real del error absoluto y su tendencia general, sin modificar los datos obtenidos.</p>
 <section id="interpretación-de-los-resultados" class="level3">
 <h3 class="anchored" data-anchor-id="interpretación-de-los-resultados">Interpretación de los resultados</h3>
 <p>La gráfica muestra el comportamiento del error absoluto conforme aumenta la cantidad de puntos generados mediante el método de Monte Carlo.</p>
 <p>Se observa que el error presenta fluctuaciones debido a la naturaleza aleatoria de la simulación, por lo que no disminuye de manera estrictamente monótona. Sin embargo, su tendencia general es descendente, lo que indica que al incrementar el número de puntos la aproximación tiende a mejorar.</p>
 <p>Al utilizar 100,000 puntos obtuvimos un área aproximada de 0.62503246, mientras que el valor exacto calculado mediante SymPy fue de 0.62244135. Esto produjo un error absoluto de 0.00259111.</p>
-<p>Por lo tanto, los resultados muestran que el método de Monte Carlo permite aproximar satisfactoriamente el área de la región estudiada. (Completa simulacion Monte Carlo)</p>
+<p>Por lo tanto, los resultados muestran que el método de Monte Carlo permite aproximar satisfactoriamente el área de la región estudiada.</p>
 
 
 </section>

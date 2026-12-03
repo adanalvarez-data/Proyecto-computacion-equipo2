@@ -109,7 +109,7 @@
     "href": "simulacion.html",
     "title": "Simulación Monte Carlo",
     "section": "",
-    "text": "En este apartado calcularemos el área de una región de nuestra hipérbola mediante el método de Monte Carlo.\nInstalación de programas:\nCódigo\nimport sympy as sp\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport plotly.express as px\n\nprint(\"¡Python funciona correctamente en Quarto!\")\n\n\n¡Python funciona correctamente en Quarto!\n:::"
+    "text": "En este apartado calcularemos el área de una región de nuestra hipérbola mediante el método de Monte Carlo.\nInstalación de programas:\nCódigo\nimport sympy as sp\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport plotly.express as px\n\nprint(\"¡Python funciona correctamente en Quarto!\")\n\n\n¡Python funciona correctamente en Quarto!"
   },
   {
     "objectID": "simulacion.html#simulación-mediante-monte-carlo",
@@ -124,5 +124,12 @@
     "title": "Simulación Monte Carlo",
     "section": "3. Convergencia del error",
     "text": "3. Convergencia del error\nAnalizamos cómo cambia la aproximación del área al incrementar progresivamente la cantidad de puntos generados mediante el método de Monte Carlo.\nPara ello, calculamos el error absoluto respecto al valor exacto obtenido con SymPy.\n\n\nCódigo\n# Calculamos la suma acumulada de puntos dentro de la región\nacumulados = np.cumsum(dentro)\n\n# Elegimos diferentes cantidades de puntos para analizar\ncantidades = np.unique(\n    np.logspace(2, np.log10(N), 200).astype(int)\n)\n\n# Calculamos las aproximaciones para cada cantidad de puntos\nareas_estimadas = (\n    acumulados[cantidades - 1] / cantidades\n) * area_rectangulo\n\n# Calculamos los errores absolutos\nerrores = np.abs(areas_estimadas - valor_exacto)\n\n# Creamos la gráfica\nplt.figure(figsize=(10, 6))\n\nplt.plot(cantidades, errores, label=\"Error absoluto\")\n\nplt.xscale(\"log\")\nplt.yscale(\"log\")\n\nplt.xlabel(\"Cantidad de puntos generados\")\nplt.ylabel(\"Error absoluto\")\nplt.title(\"Convergencia del error - Método de Monte Carlo\")\n\nplt.grid(True, which=\"both\", alpha=0.3)\nplt.legend()\n\nplt.show()\n\n\n\n\n\n\n\n\n\n\nInterpretación de los resultados\nLa gráfica muestra el comportamiento del error absoluto conforme aumenta la cantidad de puntos generados mediante el método de Monte Carlo.\nSe observa que el error presenta fluctuaciones debido a la naturaleza aleatoria de la simulación, por lo que no disminuye de manera estrictamente monótona. Sin embargo, su tendencia general es descendente, lo que indica que al incrementar el número de puntos la aproximación tiende a mejorar.\nAl utilizar 100,000 puntos obtuvimos un área aproximada de 0.62503246, mientras que el valor exacto calculado mediante SymPy fue de 0.62244135. Esto produjo un error absoluto de 0.00259111.\nPor lo tanto, los resultados muestran que el método de Monte Carlo permite aproximar satisfactoriamente el área de la región estudiada. (Completa simulacion Monte Carlo)"
+  },
+  {
+    "objectID": "simulacion.html#cálculo-del-área-exacta",
+    "href": "simulacion.html#cálculo-del-área-exacta",
+    "title": "Simulación Monte Carlo",
+    "section": "1. Cálculo del área exacta",
+    "text": "1. Cálculo del área exacta\nLa ecuación canónica de nuestra hipérbola es:\n\\[\\frac{u^2}{16}-\\frac{v^2}{4}=1\\]\nDespejando la rama derecha:\n\\[u=4\\sqrt{1+\\frac{v^2}{4}}\\]\nEl lado recto se encuentra en \\(u=2\\sqrt{5}\\), con límites \\(-1\\leq v\\leq 1\\).\nPor lo tanto, el área está dada por:\n\\[A=\\int_{-1}^{1}\n\\left(2\\sqrt{5}-4\\sqrt{1+\\frac{v^2}{4}}\\right)dv\\]\n\n\nCódigo\n# Definimos nuestra variable\nv = sp.symbols('v', real=True)\n\n# Definimos el lado recto\nc = 2 * sp.sqrt(5)\n\n# Ecuación de la rama derecha\nu_hiperbola = 4 * sp.sqrt(1 + v**2 / 4)\n\n# Calculamos el área mediante una integral\narea_exacta = sp.integrate(\n    c - u_hiperbola,\n    (v, -1, 1)\n)\n\n# Mostramos los resultados\nprint(\"Área exacta:\")\nsp.pprint(area_exacta)\n\nprint(\"Área aproximada:\")\nprint(sp.N(area_exacta))\n\n\nÁrea exacta:\n-8⋅asinh(1/2) + 2⋅√5\nÁrea aproximada:\n0.622441354522752"
   }
 ]

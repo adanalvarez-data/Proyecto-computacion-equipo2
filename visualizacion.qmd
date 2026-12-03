@@ -29,7 +29,7 @@ $$
 \begin{pmatrix} u\cos\theta - v\sin\theta \\ u\sin\theta + v\cos\theta \end{pmatrix}
 $$ {#eq-matriz-rotacion}
 
-Comprobamos con SymPy tres propiedades clave de la rotación: el producto matricial $R(\theta)(u, v)^T$, la ortogonalidad de la matriz ($R^T R = I$ y $\det(R) = 1$) y que al sustituir @eq-cambio-coord con $\theta = \frac{\pi}{4}$ en $3x^2 - 10xy + 3y^2 + 32 = 0$ desaparece el término cruzado $uv$:
+Construimos simbólicamente la matriz $R(\theta)$ y verificamos el producto matricial en SymPy:
 
 ```{python}
 import sympy as sp
@@ -46,32 +46,13 @@ R_sym = sp.Matrix([
 vec_uv = sp.Matrix([u_sym, v_sym])
 producto = R_sym * vec_uv
 
-# 1. Comprobación del producto matricial
 print("x =", producto[0])
 print("y =", producto[1])
-
-# 2. Comprobación de que R(theta) es una matriz de rotación ortogonal
-identidad = sp.simplify(R_sym.T * R_sym)
-det_R = sp.simplify(R_sym.det())
-assert identidad == sp.eye(2)
-assert det_R == 1
-print("R^T * R = I:", identidad == sp.eye(2), "| det(R) =", det_R)
-
-# 3. Comprobación simbólica de la rotación con theta = pi/4
-x_rot = producto[0].subs(theta_sym, sp.pi / 4)
-y_rot = producto[1].subs(theta_sym, sp.pi / 4)
-ecuacion_rotada = sp.simplify(sp.expand(3 * x_rot**2 - 10 * x_rot * y_rot + 3 * y_rot**2 + 32))
-canonica = sp.expand((ecuacion_rotada - 32) / (-32))
-
-assert ecuacion_rotada == -2 * u_sym**2 + 8 * v_sym**2 + 32
-assert sp.diff(ecuacion_rotada, u_sym, v_sym) == 0  # Sin término cruzado uv
-print("Ecuación tras rotar pi/4:", ecuacion_rotada, "= 0")
-print("Forma canónica:", canonica, "= 1")
 ```
 
 Para nuestra ecuación $3x^2 - 10xy + 3y^2 + 32 = 0$, tenemos $A = C = 3$. Como $A - C = 0$, el denominador de $\tan(2\theta) = \frac{B}{A - C}$ es cero; entonces $2\theta = \frac{\pi}{2}$ y rotamos $\theta = \frac{\pi}{4}$ ($45^\circ$). En el sistema $(u, v)$, la ecuación canónica queda como $\frac{u^2}{16} - \frac{v^2}{4} = 1$, con $a = 4$ y $b = 2$.
 
-Ahora parametrizamos ambas ramas con $u = \pm a\cosh t$ y $v = b\sinh t$, las giramos al plano original con $R(\pi/4)$ en NumPy y sustituimos los $800$ puntos en la ecuación original:
+Parametrizamos ambas ramas en $(u, v)$ con $u = \pm a\cosh t$ y $v = b\sinh t$, y las transformamos al plano original $(x, y)$ mediante $R(\pi/4)$:
 
 ```{python}
 A, B, C, F = 3, -10, 3, 32
@@ -89,25 +70,86 @@ uv_izq = np.vstack([-a * np.cosh(t), b * np.sinh(t)])
 xy_der = R @ uv_der
 xy_izq = R @ uv_izq
 
-def eval_conica(xy):
-    x, y = xy[0], xy[1]
-    return A * x**2 + B * x * y + C * y**2 + F
+print(f"Ángulo de rotación: {float(theta):.6f} rad (45°)")
+print(f"Puntos generados por rama: {len(t)} (total: {2 * len(t)})")
+```
 
-error_max = max(
+---
+
+## Comprobación de la rotación {#sec-comprobacion-rotacion}
+
+Para validar que la transformación de @eq-matriz-rotacion es una rotación rígida correcta, comprobamos tres criterios:
+
+1. **Ortogonalidad:** $R(\theta)^T R(\theta) = I$ y $\det(R(\theta)) = 1$, lo que garantiza que se preservan distancias y orientación.
+2. **Eliminación del término cruzado e invariantes:** al sustituir $\theta = \frac{\pi}{4}$ debe anularse el coeficiente $B'$ de $uv$ y conservarse los invariantes de @eq-invariantes:
+
+$$
+\begin{aligned}
+A + C &= A' + C' \\
+B^2 - 4AC &= (B')^2 - 4A'C'
+\end{aligned}
+$$ {#eq-invariantes}
+
+3. **Comprobación numérica directa e inversa:** los $800$ puntos rotados $(x, y)$ deben anular $3x^2 - 10xy + 3y^2 + 32 = 0$, regresar a $(u, v)$ al aplicar $R(\pi/4)^T$ y mantener su distancia al origen.
+
+```{python}
+# 1. Ortogonalidad de la matriz de rotación
+identidad = sp.simplify(R_sym.T * R_sym)
+det_R = sp.simplify(R_sym.det())
+assert identidad == sp.eye(2)
+assert det_R == 1
+
+# 2. Sustitución simbólica con theta = pi/4 e invariantes
+x_rot = producto[0].subs(theta_sym, sp.pi / 4)
+y_rot = producto[1].subs(theta_sym, sp.pi / 4)
+ecuacion_rotada = sp.simplify(sp.expand(3 * x_rot**2 - 10 * x_rot * y_rot + 3 * y_rot**2 + 32))
+
+poly_rot = sp.Poly(ecuacion_rotada, u_sym, v_sym)
+A_p = poly_rot.coeff_monomial(u_sym**2)
+B_p = poly_rot.coeff_monomial(u_sym * v_sym)
+C_p = poly_rot.coeff_monomial(v_sym**2)
+
+assert B_p == 0
+assert (A + C) == (A_p + C_p)
+assert (B**2 - 4 * A * C) == (B_p**2 - 4 * A_p * C_p)
+
+# 3. Comprobación numérica: ecuación original, rotación inversa y conservación de normas
+def eval_conica(xy):
+    x_val, y_val = xy[0], xy[1]
+    return A * x_val**2 + B * x_val * y_val + C * y_val**2 + F
+
+error_ecuacion = max(
     np.max(np.abs(eval_conica(xy_der))),
     np.max(np.abs(eval_conica(xy_izq)))
 )
-print(f"Ángulo de rotación: {float(theta):.6f} rad (45°)")
-print(f"Error máximo al sustituir: {error_max:.2e}")
+
+R_inv = R.T
+error_inversa = max(
+    np.max(np.abs(R_inv @ xy_der - uv_der)),
+    np.max(np.abs(R_inv @ xy_izq - uv_izq))
+)
+
+error_normas = max(
+    np.max(np.abs(np.linalg.norm(xy_der, axis=0) - np.linalg.norm(uv_der, axis=0))),
+    np.max(np.abs(np.linalg.norm(xy_izq, axis=0) - np.linalg.norm(uv_izq, axis=0)))
+)
+
+print(f"Ortogonalidad (R^T R = I): {identidad == sp.eye(2)} | det(R) = {det_R}")
+print(f"Ecuación rotada: {ecuacion_rotada} = 0  (B' = {B_p})")
+print(f"Invariante A + C: {A + C} == A' + C': {A_p + C_p}")
+print(f"Invariante discriminante: {B**2 - 4*A*C} == {B_p**2 - 4*A_p*C_p}")
+print(f"Error máximo en ecuación original: {error_ecuacion:.2e}")
+print(f"Error máximo en rotación inversa R^T(x, y) = (u, v): {error_inversa:.2e}")
+print(f"Error máximo en conservación de distancias al origen: {error_normas:.2e}")
 ```
 
-El error máximo es del orden de $10^{-14}$, que corresponde solo al redondeo numérico de la computadora. Esto confirma que usar $\theta = \frac{\pi}{4}$ en @eq-matriz-rotacion lleva la forma canónica exactamente sobre la hipérbola original.
+Todos los criterios se satisfacen de forma exacta en el cálculo simbólico y con errores del orden de $10^{-14}$ a $10^{-15}$ en el cálculo numérico (precisión de punto flotante). Esto confirma que la rotación por $\theta = \frac{\pi}{4}$ lleva la forma canónica exactamente sobre la hipérbola original sin deformarla.
 
 ---
 
 ## Visualización 2D en el plano original {#sec-viz-2d}
 
-En la @fig-conica-2d graficamos la hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$ junto con los ejes rotados $(u, v)$ calculados en la @sec-rotacion, los vértices, los focos y las asíntotas ($y = 3x$ y $y = \frac{1}{3}x$).
+En la @fig-conica-2d graficamos la hipérbola $3x^2 - 10xy + 3y^2 + 32 = 0$ junto con los ejes rotados $(u, v)$ verificados en la @sec-comprobacion-rotacion, los vértices, los focos y las asíntotas ($y = 3x$ y $y = \frac{1}{3}x$).
 
 ```{python}
 #| label: fig-conica-2d
@@ -201,16 +243,17 @@ print(f"Error máximo respecto a 2a: {error_lugar:.2e}")
 print(f"¿Se cumple en todos los puntos?: {cumple_lugar}")
 ```
 
-En todos los puntos evaluados la diferencia se mantiene igual a $8$ con un error máximo de orden $10^{-15}$, así que se cumple @eq-lugar-geometrico. En la @tbl-comprobaciones se resumen todas las verificaciones realizadas hasta aquí.
+En todos los puntos evaluados la diferencia se mantiene igual a $8$ con un error máximo de orden $10^{-15}$, así que se cumple @eq-lugar-geometrico. En la @tbl-comprobaciones se resumen todas las verificaciones de la @sec-comprobacion-rotacion y la @sec-lugar-geometrico.
 
 | Comprobación | Propiedad verificada | Resultado obtenido |
 | :--- | :--- | :--- |
 | Ortogonalidad de $R(\theta)$ | $R^T R = I$ y $\det(R) = 1$ | Exacta (simbólica) |
-| Eliminación del término $xy$ | Sustitución con $\theta = \frac{\pi}{4}$ | $-2u^2 + 8v^2 + 32 = 0$ |
-| Parametrización rotada | Evaluación en $3x^2 - 10xy + 3y^2 + 32 = 0$ | Error máximo $\sim 10^{-14}$ |
+| Eliminación del término $xy$ | Sustitución con $\theta = \frac{\pi}{4}$ | $-2u^2 + 8v^2 + 32 = 0$ ($B' = 0$) |
+| Invariantes de rotación | $A+C = 6$ y $\Delta = 64$ | Exactos en ambos sistemas |
+| Evaluación y rotación inversa | $F(x,y) = 0$ y $R^T(x,y) = (u,v)$ | Error máximo $\sim 10^{-14}$ |
 | Lugar geométrico | $\left| d(P, F_1) - d(P, F_2) \right| = 8$ | Error máximo $\sim 10^{-15}$ |
 
-: Resumen de comprobaciones algebraicas y geométricas. {#tbl-comprobaciones}
+: Resumen de comprobaciones de rotación y lugar geométrico. {#tbl-comprobaciones}
 
 ---
 

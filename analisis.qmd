@@ -80,57 +80,7 @@ rotada = rotar_ecuacion(ecuacion, theta)
 print(rotada, "= 0")
 ```
 
-La ecuación en $(u, v)$ queda como $-2u^2 + 8v^2 + 32 = 0$, ya sin término cruzado $uv$. En la @fig-original-rotada se compara el bosquejo de la ecuación original en $(x, y)$ contra la ecuación ya rotada en $(u, v)$.
-
-```{python}
-#| label: fig-original-rotada
-#| fig-cap: "Bosquejo comparativo entre la ecuación original $3x^2 - 10xy + 3y^2 + 32 = 0$ en $(x, y)$ y la ecuación rotada $-2u^2 + 8v^2 + 32 = 0$ en $(u, v)$."
-
-import numpy as np
-import matplotlib.pyplot as plt
-
-plt.rcParams['mathtext.fontset'] = 'cm'
-plt.rcParams['font.family'] = 'serif'
-
-f_orig = sp.lambdify((x, y), ecuacion, "numpy")
-f_rot = sp.lambdify((u, v), rotada, "numpy")
-
-rango = np.linspace(-10, 10, 500)
-X, Y = np.meshgrid(rango, rango)
-U, V = np.meshgrid(rango, rango)
-
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 5.2))
-
-# Panel izquierdo: ecuación original en (x, y)
-ax1.contour(X, Y, f_orig(X, Y), levels=[0], colors='#1b365d', linewidths=1.8)
-ax1.plot(rango, rango, linestyle='--', color='#8b2635', linewidth=1.0, alpha=0.75, label=r'Ejes rotados $(u, v)$')
-ax1.plot(rango, -rango, linestyle='--', color='#8b2635', linewidth=1.0, alpha=0.75)
-ax1.axhline(0, color='#666666', linewidth=0.8)
-ax1.axvline(0, color='#666666', linewidth=0.8)
-ax1.set_aspect('equal')
-ax1.set_xlim(-10, 10)
-ax1.set_ylim(-10, 10)
-ax1.set_xlabel(r"$x$", fontsize=11)
-ax1.set_ylabel(r"$y$", fontsize=11)
-ax1.set_title(r"Original: $3x^2 - 10xy + 3y^2 + 32 = 0$", fontsize=10.5)
-ax1.legend(loc='upper right', fontsize=9, frameon=True)
-ax1.grid(linestyle=':', color='#d0d0d0', alpha=0.8)
-
-# Panel derecho: ecuación rotada en (u, v)
-ax2.contour(U, V, f_rot(U, V), levels=[0], colors='#1b365d', linewidths=1.8)
-ax2.axhline(0, color='#666666', linewidth=0.8)
-ax2.axvline(0, color='#666666', linewidth=0.8)
-ax2.set_aspect('equal')
-ax2.set_xlim(-10, 10)
-ax2.set_ylim(-10, 10)
-ax2.set_xlabel(r"$u$", fontsize=11)
-ax2.set_ylabel(r"$v$", fontsize=11)
-ax2.set_title(r"Rotada: $-2u^2 + 8v^2 + 32 = 0$", fontsize=10.5)
-ax2.grid(linestyle=':', color='#d0d0d0', alpha=0.8)
-
-plt.tight_layout()
-plt.show()
-```
+La ecuación en $(u, v)$ queda como $-2u^2 + 8v^2 + 32 = 0$, ya sin término cruzado $uv$.
 
 ## Forma canónica
 
@@ -145,7 +95,38 @@ $$
 \frac{u^2}{16} - \frac{v^2}{4} = 1
 $$
 
-De aquí obtenemos los semiejes $a = 4$ y $b = 2$, con eje focal sobre el eje $u$.
+De aquí obtenemos los semiejes $a = 4$ y $b = 2$, con eje focal sobre el eje $u$. En la @fig-canonica-uv se muestra el bosquejo de la hipérbola ya alineada en el sistema $(u, v)$.
+
+```{python}
+#| label: fig-canonica-uv
+#| fig-cap: 'Bosquejo de la hipérbola alineada en el sistema $(u, v)$ tras rotar los ejes $45^\circ$: $\frac{u^2}{16} - \frac{v^2}{4} = 1$.'
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+plt.rcParams['mathtext.fontset'] = 'cm'
+plt.rcParams['font.family'] = 'serif'
+
+f_uv = sp.lambdify((u, v), rotada, "numpy")
+
+rango = np.linspace(-10, 10, 500)
+U, V = np.meshgrid(rango, rango)
+
+fig, ax = plt.subplots(figsize=(6.2, 6.2))
+ax.contour(U, V, f_uv(U, V), levels=[0], colors='#1b365d', linewidths=1.8)
+ax.axhline(0, color='#666666', linewidth=0.8)
+ax.axvline(0, color='#666666', linewidth=0.8)
+ax.set_aspect('equal')
+ax.set_xlim(-10, 10)
+ax.set_ylim(-10, 10)
+ax.set_xlabel(r"$u$", fontsize=11)
+ax.set_ylabel(r"$v$", fontsize=11)
+ax.set_title(r"Hipérbola alineada en $(u, v)$: $\frac{u^2}{16} - \frac{v^2}{4} = 1$", fontsize=11)
+ax.grid(linestyle=':', color='#d0d0d0', alpha=0.8)
+
+plt.tight_layout()
+plt.show()
+```
 
 ## Elementos
 

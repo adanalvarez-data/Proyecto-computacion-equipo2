@@ -167,7 +167,16 @@ window.Quarto = {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#conclusiones-del-análisis-algebraico-y-computacional" id="toc-conclusiones-del-análisis-algebraico-y-computacional" class="nav-link active" data-scroll-target="#conclusiones-del-análisis-algebraico-y-computacional">Conclusiones del Análisis Algebraico y Computacional</a></li>
+  <li><a href="#conclusiones-del-análisis-algebraico-y-computacional" id="toc-conclusiones-del-análisis-algebraico-y-computacional" class="nav-link active" data-scroll-target="#conclusiones-del-análisis-algebraico-y-computacional">Conclusiones del análisis algebraico y computacional</a>
+  <ul class="collapse">
+  <li><a href="#identificación-y-naturaleza-de-la-cónica" id="toc-identificación-y-naturaleza-de-la-cónica" class="nav-link" data-scroll-target="#identificación-y-naturaleza-de-la-cónica">Identificación y naturaleza de la cónica</a></li>
+  <li><a href="#eliminación-del-término-cruzado-mediante-rotación-de-ejes" id="toc-eliminación-del-término-cruzado-mediante-rotación-de-ejes" class="nav-link" data-scroll-target="#eliminación-del-término-cruzado-mediante-rotación-de-ejes">Eliminación del término cruzado mediante rotación de ejes</a></li>
+  <li><a href="#recuperación-de-los-elementos-geométricos-en-el-sistema-original" id="toc-recuperación-de-los-elementos-geométricos-en-el-sistema-original" class="nav-link" data-scroll-target="#recuperación-de-los-elementos-geométricos-en-el-sistema-original">Recuperación de los elementos geométricos en el sistema original</a></li>
+  <li><a href="#validación-entre-el-cálculo-simbólico-y-numérico" id="toc-validación-entre-el-cálculo-simbólico-y-numérico" class="nav-link" data-scroll-target="#validación-entre-el-cálculo-simbólico-y-numérico">Validación entre el cálculo simbólico y numérico</a></li>
+  <li><a href="#integración-de-las-herramientas-computacionales" id="toc-integración-de-las-herramientas-computacionales" class="nav-link" data-scroll-target="#integración-de-las-herramientas-computacionales">Integración de las herramientas computacionales</a></li>
+  </ul></li>
+  <li><a href="#distribución-del-trabajo" id="toc-distribución-del-trabajo" class="nav-link" data-scroll-target="#distribución-del-trabajo">Distribución del trabajo</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">Referencias</a></li>
   </ul>
 </nav>
     </div>
@@ -194,13 +203,60 @@ window.Quarto = {
 
 
 <section id="conclusiones-del-análisis-algebraico-y-computacional" class="level2">
-<h2 class="anchored" data-anchor-id="conclusiones-del-análisis-algebraico-y-computacional">Conclusiones del Análisis Algebraico y Computacional</h2>
-<ol type="1">
-<li><p><strong>Identificación y naturaleza de la cónica:</strong> A través del cálculo del discriminante (<span class="math inline">\(\Delta = B^2 - 4AC = 64 &gt; 0\)</span>), se comprobó analítica y programáticamente que la ecuación general <span class="math inline">\(3x^2 - 10xy + 3y^2 + 32 = 0\)</span> describe una <strong>hipérbola</strong> rotada respecto a los ejes cartesianos estándar.</p></li>
-<li><p><strong>Eliminación del término cruzado mediante rotación de ejes:</strong> Dado que los coeficientes cuadráticos son iguales (<span class="math inline">\(A = C = 3\)</span>), una rotación rígida de <span class="math inline">\(\theta = \frac{\pi}{4}\)</span> rad (<span class="math inline">\(45^\circ\)</span>) elimina por completo el término mixto <span class="math inline">\(xy\)</span>. Esto transforma la expresión original en su forma canónica <span class="math inline">\(\frac{u^2}{16} - \frac{v^2}{4} = 1\)</span>, revelando sus parámetros geométricos (<span class="math inline">\(a = 4\)</span>, <span class="math inline">\(b = 2\)</span>, <span class="math inline">\(c = 2\sqrt{5}\)</span>) y excentricidad (<span class="math inline">\(e = \frac{\sqrt{5}}{2}\)</span>).</p></li>
-<li><p><strong>Recuperación de elementos en el sistema original <span class="math inline">\((x, y)\)</span>:</strong> Mediante la transformación inversa aplicada con matrices de rotación, se determinaron las coordenadas exactas en el plano original: vértices en <span class="math inline">\((\pm 2\sqrt{2}, \pm 2\sqrt{2})\)</span>, focos en <span class="math inline">\((\pm \sqrt{10}, \pm \sqrt{10})\)</span>, eje focal sobre la recta <span class="math inline">\(y = x\)</span> y asíntotas en <span class="math inline">\(y = 3x\)</span> e <span class="math inline">\(y = \frac{1}{3}x\)</span>.</p></li>
-<li><p><strong>Validación entre el cálculo simbólico y numérico:</strong> La modularización en <code>funciones.py</code> usando <code>SymPy</code> para el álgebra simbólica y <code>NumPy</code> para matrices permitió automatizar el análisis. Las pruebas unitarias (<code>assert</code>) y la sustitución directa de los vértices en la ecuación original confirmaron la exactitud matemática del modelo.</p></li>
-</ol>
+<h2 class="anchored" data-anchor-id="conclusiones-del-análisis-algebraico-y-computacional">Conclusiones del análisis algebraico y computacional</h2>
+<section id="identificación-y-naturaleza-de-la-cónica" class="level3">
+<h3 class="anchored" data-anchor-id="identificación-y-naturaleza-de-la-cónica">Identificación y naturaleza de la cónica</h3>
+<p>A través del cálculo del discriminante, se comprobó analítica y programáticamente que la ecuación general</p>
+<p><span class="math display">\[
+3x^2 - 10xy + 3y^2 + 32 = 0
+\]</span></p>
+<p>describe una <strong>hipérbola</strong> rotada respecto a los ejes cartesianos estándar. El valor positivo del discriminante permite identificar su naturaleza y establecer la clasificación correspondiente.</p>
+</section>
+<section id="eliminación-del-término-cruzado-mediante-rotación-de-ejes" class="level3">
+<h3 class="anchored" data-anchor-id="eliminación-del-término-cruzado-mediante-rotación-de-ejes">Eliminación del término cruzado mediante rotación de ejes</h3>
+<p>Dado que los coeficientes cuadráticos son iguales (<span class="math inline">\(A=C=3\)</span>), se aplicó una rotación de ejes de <span class="math inline">\(\theta=\frac{\pi}{4}\)</span> rad (<span class="math inline">\(45^\circ\)</span>), con la cual se eliminó el término mixto <span class="math inline">\(xy\)</span>. Como resultado, se obtuvo la forma canónica:</p>
+<p><span class="math display">\[
+\frac{u^2}{16}-\frac{v^2}{4}=1
+\]</span></p>
+<p>Esta representación permitió identificar sus parámetros geométricos: semieje transverso <span class="math inline">\(a=4\)</span>, semieje conjugado <span class="math inline">\(b=2\)</span>, distancia focal <span class="math inline">\(c=2\sqrt{5}\)</span> y excentricidad <span class="math inline">\(e=\frac{\sqrt{5}}{2}\)</span>.</p>
+</section>
+<section id="recuperación-de-los-elementos-geométricos-en-el-sistema-original" class="level3">
+<h3 class="anchored" data-anchor-id="recuperación-de-los-elementos-geométricos-en-el-sistema-original">Recuperación de los elementos geométricos en el sistema original</h3>
+<p>Mediante la transformación inversa y las matrices de rotación, se determinaron las coordenadas de los principales elementos de la hipérbola en el sistema original <span class="math inline">\((x,y)\)</span>. Los vértices se encuentran en <span class="math inline">\((2\sqrt{2},2\sqrt{2})\)</span> y <span class="math inline">\((-2\sqrt{2},-2\sqrt{2})\)</span>, mientras que los focos se ubican en <span class="math inline">\((\sqrt{10},\sqrt{10})\)</span> y <span class="math inline">\((-\sqrt{10},-\sqrt{10})\)</span>.</p>
+<p>Asimismo, se identificó que el eje focal se encuentra sobre la recta <span class="math inline">\(y=x\)</span> y que las asíntotas corresponden a las rectas <span class="math inline">\(y=3x\)</span> e <span class="math inline">\(y=\frac{1}{3}x\)</span>.</p>
+</section>
+<section id="validación-entre-el-cálculo-simbólico-y-numérico" class="level3">
+<h3 class="anchored" data-anchor-id="validación-entre-el-cálculo-simbólico-y-numérico">Validación entre el cálculo simbólico y numérico</h3>
+<p>La implementación de funciones en Python permitió automatizar diferentes etapas del análisis matemático. Se utilizaron herramientas como SymPy para las operaciones algebraicas simbólicas y NumPy para las transformaciones matriciales. Las pruebas de verificación mediante <code>assert</code> y la sustitución de los vértices en la ecuación original permitieron comprobar la consistencia de los resultados obtenidos.</p>
+</section>
+<section id="integración-de-las-herramientas-computacionales" class="level3">
+<h3 class="anchored" data-anchor-id="integración-de-las-herramientas-computacionales">Integración de las herramientas computacionales</h3>
+<p>El uso de herramientas computacionales complementó los procedimientos algebraicos desarrollados en Geometría Analítica. Las representaciones gráficas en dos y tres dimensiones facilitaron la interpretación de la hipérbola y sus elementos geométricos, mientras que la simulación Monte Carlo permitió abordar la estimación numérica del área estudiada.</p>
+<p>La implementación de rutinas de graficación permitió visualizar la hipérbola rotada en su sistema coordenado original, mostrando claramente sus vértices, focos, centro y asíntotas, validando geométricamente el ajuste del modelo analítico.</p>
+<p>Asimismo, la simulación numérica basada en el método de Monte Carlo ofreció un enfoque probabilístico para estimar propiedades geométricas, como el área acotada, permitiendo observar la convergencia y el comportamiento del algoritmo computacional.</p>
+<p>En conjunto, el proyecto permitió relacionar los procedimientos matemáticos con su implementación computacional, mostrando cómo diferentes herramientas pueden utilizarse para analizar, representar y verificar una misma expresión algebraica.</p>
+</section>
+</section>
+<section id="distribución-del-trabajo" class="level2">
+<h2 class="anchored" data-anchor-id="distribución-del-trabajo">Distribución del trabajo</h2>
+<p>El proyecto se desarrolló mediante la colaboración de los cuatro integrantes del equipo, quienes participaron en diferentes etapas del análisis y la implementación computacional.</p>
+<ul>
+<li><p><strong>Adán Álvarez:</strong> desarrollo de la matriz de rotación, parametrización de la cónica, visualización bidimensional mediante Matplotlib y comprobación numérica de los focos.</p></li>
+<li><p><strong>Paulina Nava:</strong> desarrollo de la simulación Monte Carlo para la estimación del área, elaboración de la gráfica de convergencia y error, e incorporación de la visualización tridimensional mediante Plotly.</p></li>
+<li><p><strong>Citlalli:</strong> participación en el desarrollo del análisis algebraico, implementación y pruebas de las funciones en Python, y elaboración de la documentación correspondiente.</p></li>
+<li><p><strong>Xóchitl:</strong> participación en el desarrollo del análisis algebraico, implementación y pruebas de las funciones en Python, y elaboración de la documentación correspondiente.</p></li>
+</ul>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<ul>
+<li><p>SymPy Development Team. (s. f.). <em>SymPy Documentation</em>. https://docs.sympy.org/latest/</p></li>
+<li><p>NumPy Developers. (s. f.). <em>NumPy Documentation</em>. https://numpy.org/doc/</p></li>
+<li><p>Matplotlib Development Team. (s. f.). <em>Matplotlib Documentation</em>. https://matplotlib.org/stable/</p></li>
+<li><p>Plotly Technologies Inc.&nbsp;(s. f.). <em>Plotly Python Graphing Library</em>. https://plotly.com/python/</p></li>
+<li><p>Quarto. (s. f.). <em>Quarto Documentation</em>. https://quarto.org/docs/</p></li>
+<li><p>Coss, E., &amp; Peruyero, H. (2026). <em>Atlas de cónicas: equipo de ejemplo</em>. Proyecto integrador, Taller de Cómputo, ENES Juriquilla, UNAM. https://eveliacoss.github.io/Mt2026_Taller_Computo_libro/ejemplos/proyecto-conicas-ejemplo/docs/index.html</p></li>
+</ul>
 
 
 </section>

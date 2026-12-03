@@ -233,7 +233,7 @@ window.Quarto = {
 </header>
 
 
-<div id="cbe59a1d" class="cell" data-execution_count="1">
+<div id="52c4fe5e" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> funciones <span class="im">import</span> (</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    x, y, u, v,</span>
@@ -307,7 +307,7 @@ window.Quarto = {
 <section id="pruebas-de-las-funciones" class="level2">
 <h2 class="anchored" data-anchor-id="pruebas-de-las-funciones">Pruebas de las funciones</h2>
 <p>Antes de analizar la ecuación del equipo, verificamos cada función con cónicas sencillas cuyos resultados conocemos a mano:</p>
-<div id="aa23ada4" class="cell" data-execution_count="2">
+<div id="1a2be9ab" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clasificación sin término xy</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> clasificar_conica(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>) <span class="op">==</span> <span class="st">"elipse"</span>        <span class="co"># x^2 + y^2 = 1</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> clasificar_conica(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>) <span class="op">==</span> <span class="st">"parábola"</span>      <span class="co"># x^2 - y = 0</span></span>
@@ -332,7 +332,7 @@ window.Quarto = {
 <section id="clasificación" class="level2">
 <h2 class="anchored" data-anchor-id="clasificación">Clasificación</h2>
 <p>Extraemos los coeficientes de <span class="math inline">\(3x^2 - 10xy + 3y^2 + 32 = 0\)</span> y calculamos el discriminante <span class="math inline">\(\Delta = B^2 - 4AC\)</span>:</p>
-<div id="575bdab0" class="cell" data-execution_count="3">
+<div id="531103f2" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>A, B, C, D, E, F <span class="op">=</span> coeficientes(ecuacion)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>discriminante <span class="op">=</span> B<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">4</span> <span class="op">*</span> A <span class="op">*</span> C</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tipo <span class="op">=</span> clasificar_conica(A, B, C)</span>
@@ -351,7 +351,7 @@ Tipo de cónica: hipérbola</code></pre>
 <section id="rotación-de-ejes" class="level2">
 <h2 class="anchored" data-anchor-id="rotación-de-ejes">Rotación de ejes</h2>
 <p>Para eliminar el término <span class="math inline">\(Bxy\)</span> usamos <span class="math inline">\(\tan(2\theta) = \frac{B}{A - C}\)</span>. En nuestra ecuación <span class="math inline">\(A = C = 3\)</span>, por lo que <span class="math inline">\(A - C = 0\)</span> y la tangente no está definida. Esto corresponde al caso <span class="math inline">\(A = C\)</span>: tomamos <span class="math inline">\(2\theta = \frac{\pi}{2}\)</span> y rotamos <span class="math inline">\(\theta = \frac{\pi}{4}\)</span> (<span class="math inline">\(45^\circ\)</span>).</p>
-<div id="699d417f" class="cell" data-execution_count="4">
+<div id="c0d27613" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> angulo_rotacion(A, B, C)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"theta = </span><span class="sc">{</span>theta<span class="sc">}</span><span class="ss"> rad = </span><span class="sc">{</span>sp<span class="sc">.</span>deg(theta)<span class="sc">}</span><span class="ss">°"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -359,7 +359,7 @@ Tipo de cónica: hipérbola</code></pre>
 </div>
 </div>
 <p>Sustituimos <span class="math inline">\(x = u\cos\theta - v\sin\theta\)</span> y <span class="math inline">\(y = u\sin\theta + v\cos\theta\)</span>:</p>
-<div id="19a34e2c" class="cell" data-execution_count="5">
+<div id="9238612d" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rotada <span class="op">=</span> rotar_ecuacion(ecuacion, theta)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rotada, <span class="st">"= 0"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -371,7 +371,7 @@ Tipo de cónica: hipérbola</code></pre>
 <section id="forma-canónica" class="level2">
 <h2 class="anchored" data-anchor-id="forma-canónica">Forma canónica</h2>
 <p>Pasamos el término independiente y dividimos entre <span class="math inline">\(-32\)</span>:</p>
-<div id="5d112fdd" class="cell" data-execution_count="6">
+<div id="5418d781" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>canonica <span class="op">=</span> sp.expand((rotada <span class="op">-</span> <span class="dv">32</span>) <span class="op">/</span> (<span class="op">-</span><span class="dv">32</span>))</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(canonica, <span class="st">"= 1"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -425,7 +425,7 @@ Figura&nbsp;1: Bosquejo de la hipérbola alineada en el sistema <span class="mat
 <section id="elementos" class="level2">
 <h2 class="anchored" data-anchor-id="elementos">Elementos</h2>
 <p>Calculamos <span class="math inline">\(c = \sqrt{a^2 + b^2}\)</span>, la excentricidad <span class="math inline">\(e = \frac{c}{a}\)</span>, vértices, focos y asíntotas en ambos sistemas:</p>
-<div id="1c46386c" class="cell" data-execution_count="8">
+<div id="11819cfd" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> sp.Integer(<span class="dv">4</span>), sp.Integer(<span class="dv">2</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> sp.sqrt(a<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> b<span class="op">**</span><span class="dv">2</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> c <span class="op">/</span> a</span>

@@ -30,6 +30,8 @@ import sympy as sp
 import numpy as np
 import matplotlib.pyplot as plt
 from funciones import angulo_rotacion, matriz_rotacion
+import plotly.graph_objects as go
+from IPython.display import display
 
 theta_sym, u_sym, v_sym = sp.symbols('theta u v', real=True)
 R_sym = sp.Matrix([
@@ -175,3 +177,91 @@ print(f"¿Se cumple en todos los puntos?: {cumple_lugar}")
 ```
 
 En todos los puntos evaluados la diferencia se mantiene igual a $8$ con un error máximo de orden $10^{-15}$, así que se cumple la definición de la hipérbola como lugar geométrico.
+
+
+---
+
+## 4. La cónica en 3D
+
+La hipérbola es la curva de nivel $z=0$ de la superficie:
+
+$$
+z=3x^2-10xy+3y^2+32
+$$
+
+Podemos observar su intersección con el plano horizontal $z=0$ mediante una gráfica tridimensional interactiva.
+
+```{python}
+# Generamos una cuadrícula de puntos
+xs = np.linspace(-12, 12, 60)
+Xs, Ys = np.meshgrid(xs, xs)
+
+# Definimos nuestra superficie
+Zs = 3*Xs**2 - 10*Xs*Ys + 3*Ys**2 + 32
+
+# Creamos la figura
+fig = go.Figure()
+
+# Agregamos la superficie tridimensional
+fig.add_trace(go.Surface(
+    x=Xs,
+    y=Ys,
+    z=Zs,
+    colorscale="Viridis",
+    opacity=0.85,
+    showscale=False,
+    contours={
+        "z": {
+            "show": True,
+            "start": 0,
+            "end": 0,
+            "size": 1,
+            "color": "red",
+            "width": 8
+        }
+    }
+))
+
+# Agregamos el plano horizontal z = 0
+fig.add_trace(go.Surface(
+    x=Xs,
+    y=Ys,
+    z=np.zeros_like(Zs),
+    opacity=0.25,
+    colorscale=[[0, "gray"], [1, "gray"]],
+    showscale=False
+))
+
+# Configuramos la gráfica
+fig.update_layout(
+    title="La hipérbola como curva de nivel z = 0",
+    height=550,
+    scene={
+        "xaxis_title": "x",
+        "yaxis_title": "y",
+        "zaxis_title": "z"
+    }
+)
+# Dibujamos explícitamente la hipérbola en el plano z = 0
+t = np.linspace(-1.5, 1.5, 200)
+
+for signo in [1, -1]:
+
+    q = signo * 4 * np.cosh(t)
+    p = 2 * np.sinh(t)
+
+    x_hip = (q + p) / np.sqrt(2)
+    y_hip = (q - p) / np.sqrt(2)
+    z_hip = np.zeros_like(t)
+
+    fig.add_trace(go.Scatter3d(
+        x=x_hip,
+        y=y_hip,
+        z=z_hip,
+        mode="lines",
+        line=dict(color="red", width=7),
+        name="Hipérbola",
+showlegend=(signo == 1)
+    ))
+fig.show()
+```

@@ -35,6 +35,15 @@ def angulo_rotacion(A, B, C):
     return sp.atan(B / (A - C)) / 2
 
 
+def rotar_ecuacion(ecuacion, theta):
+    """Aplica la rotación de ejes (x, y) -> (u, v) por un ángulo theta y simplifica."""
+    cambio = {
+        x: u * sp.cos(theta) - v * sp.sin(theta),
+        y: u * sp.sin(theta) + v * sp.cos(theta),
+    }
+    return sp.simplify(sp.expand(ecuacion.subs(cambio)))
+
+
 def matriz_rotacion(theta):
     """Construye la matriz de rotación 2x2 en NumPy para un ángulo theta en radianes."""
     t = float(theta)

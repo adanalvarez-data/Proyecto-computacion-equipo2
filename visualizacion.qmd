@@ -207,7 +207,7 @@ fig.add_trace(go.Surface(
     x=Xs,
     y=Ys,
     z=Zs,
-    colorscale="Viridis",
+    colorscale="Magma",
     opacity=0.85,
     showscale=False,
     contours={
@@ -227,21 +227,56 @@ fig.add_trace(go.Surface(
     x=Xs,
     y=Ys,
     z=np.zeros_like(Zs),
-    opacity=0.25,
-    colorscale=[[0, "gray"], [1, "gray"]],
+    opacity=0.35,
+    colorscale=[[0, "#1E293B"], [1, "#1E293B"]],
     showscale=False
 ))
 
 # Configuramos la gráfica
+
 fig.update_layout(
-    title="La hipérbola como curva de nivel z = 0",
-    height=550,
+    title={
+        "text": "La hipérbola como curva de nivel z = 0",
+        "font": {"color": "#E5E7EB", "size": 20}
+    },
+    height=600,
+
+    paper_bgcolor="#0B1020",
+    font=dict(color="#E5E7EB"),
+
     scene={
-        "xaxis_title": "x",
-        "yaxis_title": "y",
-        "zaxis_title": "z"
+        "bgcolor": "#0B1020",
+
+        "xaxis": {
+            "title": "x",
+            "backgroundcolor": "#111827",
+            "gridcolor": "#475569",
+            "zerolinecolor": "#94A3B8",
+            "color": "#E5E7EB",
+            "showbackground": True
+        },
+
+        "yaxis": {
+            "title": "y",
+            "backgroundcolor": "#111827",
+            "gridcolor": "#475569",
+            "zerolinecolor": "#94A3B8",
+            "color": "#E5E7EB",
+            "showbackground": True
+        },
+
+        "zaxis": {
+            "title": "z",
+            "backgroundcolor": "#111827",
+            "gridcolor": "#475569",
+            "zerolinecolor": "#94A3B8",
+            "color": "#E5E7EB",
+            "showbackground": True
+        }
     }
 )
+
+
 # Dibujamos explícitamente la hipérbola en el plano z = 0
 t = np.linspace(-1.5, 1.5, 200)
 
@@ -259,7 +294,7 @@ for signo in [1, -1]:
         y=y_hip,
         z=z_hip,
         mode="lines",
-        line=dict(color="red", width=7),
+        line=dict(color="#22D3EE", width=7),
         name="Hipérbola",
 showlegend=(signo == 1)
     ))

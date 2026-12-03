@@ -8,7 +8,10 @@ title: "Conclusiones y referencias"
 
 2. **Eliminación del término cruzado mediante rotación de ejes:** Dado que los coeficientes cuadráticos son iguales ($A = C = 3$), una rotación rígida de $\theta = \frac{\pi}{4}$ rad ($45^\circ$) elimina por completo el término mixto $xy$. Esto transforma la expresión original en su forma canónica $\frac{u^2}{16} - \frac{v^2}{4} = 1$, revelando sus parámetros geométricos ($a = 4$, $b = 2$, $c = 2\sqrt{5}$) y excentricidad ($e = \frac{\sqrt{5}}{2}$).
 
-3. **Recuperación de elementos en el sistema original $(x, y)$:** Mediante la transformación inversa aplicada con matrices de rotación, se determinaron las coordenadas exactas en el plano original: vértices en $(\pm 2\sqrt{2}, \pm 2\sqrt{2})$, focos en $(\pm \sqrt{10}, \pm \sqrt{10})$, eje focal sobre la recta $y = x$ y asíntotas en $y = 3x$ e $y = \frac{1}{3}x$.
+3. **Recuperación de elementos en el sistema original $(x, y)$:** Mediante la transformación inversa aplicada con matrices de rotación, se determinaron las coordenadas exactas en el plano original: vértices en $(\sqrt{2}, \sqrt{2})$ y $(-\sqrt{2}, -\sqrt{2})$, focos en $(\sqrt{10}, \sqrt{10})$ y $(-\sqrt{10}, -\sqrt{10})$, eje focal sobre la recta $y = x$ y asíntotas en $y = 3x$ e $y = \frac{1}{3}x$.
 
 4. **Validación entre el cálculo simbólico y numérico:** La modularización en `funciones.py` usando `SymPy` para el álgebra simbólica y `NumPy` para matrices permitió automatizar el análisis. Las pruebas unitarias (`assert`) y la sustitución directa de los vértices en la ecuación original confirmaron la exactitud matemática del modelo.
 
+5. **Representación gráfica y validación visual:** La implementación de rutinas de graficación permitió visualizar la hipérbola rotada en su sistema coordenado original, mostrando claramente sus vértices, focos, centro y asíntotas, validando geométricamente el ajuste del modelo analítico.
+
+6. **Estimación estocástica mediante Monte Carlo:** La simulación numérica basada en el método de Monte Carlo ofreció un enfoque probabilístico para estimar propiedades geométricas (como el área acotada), confirmando la convergencia y robustez del algoritmo computacional frente a métodos analíticos exactos.

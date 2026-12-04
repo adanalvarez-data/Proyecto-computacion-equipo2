@@ -253,7 +253,7 @@ window.Quarto = {
 
 <p>En este apartado retomamos la forma canónica obtenida en <a href="./analisis.html">Análisis algebraico</a> para calcular el área exacta de la región acotada por la hipérbola y su lado recto (<a href="#sec-area-exacta" class="quarto-xref">Sección&nbsp;1</a>), aproximarla mediante Monte Carlo (<a href="#fig-puntos-mc" class="quarto-xref">Figura&nbsp;1</a>), analizar la convergencia del error (<a href="#fig-convergencia-mc" class="quarto-xref">Figura&nbsp;2</a>) y comparar los resultados finales (<a href="#tbl-resultados-mc" class="quarto-xref">Tabla&nbsp;1</a>).</p>
 <p>Importación de librerías:</p>
-<div id="2eb0d553" class="cell" data-execution_count="1">
+<div id="c9f0013d" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -277,7 +277,7 @@ u = 4\sqrt{1 + \frac{v^2}{4}}
 A = \int_{-1}^{1} \left(2\sqrt{5} - 4\sqrt{1 + \frac{v^2}{4}}\right) dv
 \tag{1}</span></span></p>
 <p>Calculamos simbólica y numéricamente la integral con SymPy:</p>
-<div id="3488cc1d" class="cell" data-execution_count="2">
+<div id="d737eaef" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Definimos la variable simbólica</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> sp.symbols(<span class="st">'v'</span>, real<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -312,7 +312,7 @@ A = \int_{-1}^{1} \left(2\sqrt{5} - 4\sqrt{1 + \frac{v^2}{4}}\right) dv
 u \geq 4\sqrt{1 + \frac{v^2}{4}}
 </span></p>
 <p>La estimación del área se obtiene multiplicando la proporción de puntos que caen dentro de la región por el área total del rectángulo:</p>
-<div id="3f5c644d" class="cell" data-execution_count="3">
+<div id="ed394e0e" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fijamos una semilla para reproducir los resultados</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">42</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>

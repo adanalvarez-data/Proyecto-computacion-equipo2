@@ -10,19 +10,27 @@ format:
     smooth-scroll: true
 ---
 
-En esta página retomamos la forma canónica de [Análisis algebraico](analisis.qmd) para aplicar la matriz de rotación, comprobar algebraica y numéricamente la transformación (@sec-comprobacion-rotacion), graficar la hipérbola en 2D (@fig-conica-2d), resumir las validaciones (@tbl-comprobaciones) y explorar la superficie en 3D (@fig-conica-3d).
+En esta página retomamos la forma canónica de [Análisis algebraico](analisis.qmd) para aplicar la matriz de rotación, comprobar algebraica y numéricamente la transformación (@sec-comprobacion-rotacion), graficar la hipérbola en 2D (@fig-conica-2d), resumir las validaciones (@tbl-comprobaciones) y explorar la superficie en 3D (@sec-conica-3d).
 
 ## Matriz de rotación y parametrización {#sec-rotacion}
 
 Para llevar un punto $(x, y)$ de la hipérbola en posición canónica hacia su posición rotada $(x', y')$ con un ángulo $\theta$, multiplicamos el vector columna $(x, y)$ por la matriz de rotación $R(\theta)$:
 
-$$\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} x\cos\theta - y\sin\theta \\ x\sin\theta + y\cos\theta \end{pmatrix}$$
-{#eq-matriz-rotacion}
+$$
+\begin{pmatrix} x' \\ y' \end{pmatrix} =
+\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}
+\begin{pmatrix} x \\ y \end{pmatrix} =
+\begin{pmatrix} x\cos\theta - y\sin\theta \\ x\sin\theta + y\cos\theta \end{pmatrix}
+$$ {#eq-matriz-rotacion}
 
 Al efectuar el producto fila por columna se obtienen las ecuaciones de rotación:
 
-$$\begin{aligned} x' &= x\cos\theta - y\sin\theta \\ y' &= x\sin\theta + y\cos\theta \end{aligned}$$
-{#eq-rotacion-escalar}
+$$
+\begin{aligned}
+x' &= x\cos\theta - y\sin\theta \\
+y' &= x\sin\theta + y\cos\theta
+\end{aligned}
+$$ {#eq-rotacion-escalar}
 
 Verificamos esta multiplicación matricial de forma simbólica con SymPy:
 
@@ -32,6 +40,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from funciones import angulo_rotacion, matriz_rotacion
 import plotly.graph_objects as go
+from IPython.display import HTML
 
 theta_sym, x_sym, y_sym = sp.symbols('theta x y', real=True)
 R_sym = sp.Matrix([
@@ -75,12 +84,22 @@ print(f"Puntos generados por rama: {len(t)} (total: {2 * len(t)})")
 
 Para comprobar que la transformación de @eq-matriz-rotacion gira correctamente la hipérbola, evaluamos @eq-rotacion-escalar en $\theta = \frac{\pi}{4}$ (donde $\cos\frac{\pi}{4} = \sin\frac{\pi}{4} = \frac{\sqrt{2}}{2}$):
 
-$$x' = x\cos\frac{\pi}{4} - y\sin\frac{\pi}{4} = \frac{x - y}{\sqrt{2}}, \qquad y' = x\sin\frac{\pi}{4} + y\cos\frac{\pi}{4} = \frac{x + y}{\sqrt{2}}$$
+$$
+x' = x\cos\frac{\pi}{4} - y\sin\frac{\pi}{4} = \frac{x - y}{\sqrt{2}}, \qquad
+y' = x\sin\frac{\pi}{4} + y\cos\frac{\pi}{4} = \frac{x + y}{\sqrt{2}}
+$$
 
 Al sustituir $x'$ y $y'$ en la ecuación de la hipérbola rotada $3(x')^2 - 10x'y' + 3(y')^2 + 32 = 0$ y desarrollar, el término cruzado $xy$ se cancela y recuperamos la ecuación canónica:
 
-$$\begin{aligned} 3\left(\frac{x - y}{\sqrt{2}}\right)^2 - 10\left(\frac{x - y}{\sqrt{2}}\right)\left(\frac{x + y}{\sqrt{2}}\right) + 3\left(\frac{x + y}{\sqrt{2}}\right)^2 + 32 &= 0 \\ \frac{3}{2}(x^2 - 2xy + y^2) - 5(x^2 - y^2) + \frac{3}{2}(x^2 + 2xy + y^2) + 32 &= 0 \\ \left(\frac{3}{2} - 5 + \frac{3}{2}\right)x^2 + (-3 + 3)xy + \left(\frac{3}{2} + 5 + \frac{3}{2}\right)y^2 + 32 &= 0 \\ -2x^2 + 8y^2 + 32 &= 0 \\ \frac{x^2}{16} - \frac{y^2}{4} &= 1 \end{aligned}$$
-{#eq-comprobacion-algebraica}
+$$
+\begin{aligned}
+3\left(\frac{x - y}{\sqrt{2}}\right)^2 - 10\left(\frac{x - y}{\sqrt{2}}\right)\left(\frac{x + y}{\sqrt{2}}\right) + 3\left(\frac{x + y}{\sqrt{2}}\right)^2 + 32 &= 0 \\
+\frac{3}{2}(x^2 - 2xy + y^2) - 5(x^2 - y^2) + \frac{3}{2}(x^2 + 2xy + y^2) + 32 &= 0 \\
+\left(\frac{3}{2} - 5 + \frac{3}{2}\right)x^2 + (-3 + 3)xy + \left(\frac{3}{2} + 5 + \frac{3}{2}\right)y^2 + 32 &= 0 \\
+-2x^2 + 8y^2 + 32 &= 0 \\
+\frac{x^2}{16} - \frac{y^2}{4} &= 1
+\end{aligned}
+$$ {#eq-comprobacion-algebraica}
 
 Comprobamos este desarrollo simbólicamente con SymPy y evaluamos numéricamente los $800$ puntos rotados $(x', y')$ generados en la @sec-rotacion dentro de $3(x')^2 - 10x'y' + 3(y')^2 + 32 = 0$:
 
@@ -185,8 +204,9 @@ plt.show()
 
 Por definición, una hipérbola es el conjunto de puntos $P(x', y')$ donde el valor absoluto de la diferencia de sus distancias a los focos $F_1$ y $F_2$ siempre vale $2a$:
 
-$$\left\vert{} d(P, F_1) - d(P, F_2) \right\vert{} = 2a$$
-{#eq-lugar-geometrico}
+$$
+\left| d(P, F_1) - d(P, F_2) \right| = 2a
+$$ {#eq-lugar-geometrico}
 
 Como $a = 4$, esa diferencia debe dar $2a = 8$. Lo comprobamos con los $800$ puntos rotados obtenidos en la @sec-rotacion y los focos ubicados en la @fig-conica-2d:
 
@@ -216,4 +236,123 @@ En todos los puntos evaluados la diferencia se mantiene igual a $8$ con un error
 | Comprobación | Propiedad verificada | Resultado obtenido |
 | :--- | :--- | :--- |
 | Multiplicación matricial | $(x', y')^T = R(\theta)(x, y)^T$ | $x' = x\cos\theta - y\sin\theta$, $y' = x\sin\theta + y\cos\theta$ |
-| Sustitución con $\theta = 45^\circ$ | Eliminación del término mixto
+| Sustitución con $\theta = 45^\circ$ | Eliminación del término mixto | $-2x^2 + 8y^2 + 32 = 0 \implies \dfrac{x^2}{16} - \dfrac{y^2}{4} = 1$ |
+| Evaluación numérica | $800$ puntos rotados en la ecuación | Error máximo $\sim 10^{-14}$ |
+| Lugar geométrico | $\left| d(P, F_1) - d(P, F_2) \right| = 8$ | Error máximo $\sim 10^{-15}$ |
+
+: Resumen de comprobaciones de rotación y lugar geométrico. {#tbl-comprobaciones}
+
+---
+
+## La cónica en 3D {#sec-conica-3d}
+
+La hipérbola graficada en la @fig-conica-2d (cuya equivalencia con la forma canónica demostramos en @eq-comprobacion-algebraica) corresponde a la curva de nivel $z = 0$ de la superficie:
+
+$$
+z = 3x^2 - 10xy + 3y^2 + 32
+$$ {#eq-superficie-3d}
+
+Podemos observar su intersección con el plano horizontal $z = 0$ mediante la siguiente gráfica tridimensional interactiva:
+
+```{python}
+# Generamos una cuadrícula de puntos
+xs = np.linspace(-12, 12, 60)
+Xs, Ys = np.meshgrid(xs, xs)
+
+# Definimos nuestra superficie
+Zs = 3*Xs**2 - 10*Xs*Ys + 3*Ys**2 + 32
+
+# Creamos la figura
+fig_3d = go.Figure()
+
+# Agregamos la superficie tridimensional
+fig_3d.add_trace(go.Surface(
+    x=Xs,
+    y=Ys,
+    z=Zs,
+    colorscale="Magma",
+    opacity=0.85,
+    showscale=False,
+    contours={
+        "z": {
+            "show": True,
+            "start": 0,
+            "end": 0,
+            "size": 1,
+            "color": "red",
+            "width": 8
+        }
+    }
+))
+
+# Agregamos el plano horizontal z = 0
+fig_3d.add_trace(go.Surface(
+    x=Xs,
+    y=Ys,
+    z=np.zeros_like(Zs),
+    opacity=0.35,
+    colorscale=[[0, "#1E293B"], [1, "#1E293B"]],
+    showscale=False
+))
+
+# Configuramos la gráfica
+fig_3d.update_layout(
+    title={
+        "text": "La hipérbola como curva de nivel z = 0",
+        "font": {"color": "#E5E7EB", "size": 20}
+    },
+    height=600,
+    paper_bgcolor="#0B1020",
+    font=dict(color="#E5E7EB"),
+    scene={
+        "bgcolor": "#0B1020",
+        "xaxis": {
+            "title": "x",
+            "backgroundcolor": "#111827",
+            "gridcolor": "#475569",
+            "zerolinecolor": "#94A3B8",
+            "color": "#E5E7EB",
+            "showbackground": True
+        },
+        "yaxis": {
+            "title": "y",
+            "backgroundcolor": "#111827",
+            "gridcolor": "#475569",
+            "zerolinecolor": "#94A3B8",
+            "color": "#E5E7EB",
+            "showbackground": True
+        },
+        "zaxis": {
+            "title": "z",
+            "backgroundcolor": "#111827",
+            "gridcolor": "#475569",
+            "zerolinecolor": "#94A3B8",
+            "color": "#E5E7EB",
+            "showbackground": True
+        }
+    }
+)
+
+# Dibujamos explícitamente la hipérbola en el plano z = 0
+t_3d = np.linspace(-1.5, 1.5, 200)
+
+for signo in [1, -1]:
+    q = signo * 4 * np.cosh(t_3d)
+    p = 2 * np.sinh(t_3d)
+
+    x_hip = (q + p) / np.sqrt(2)
+    y_hip = (q - p) / np.sqrt(2)
+    z_hip = np.zeros_like(t_3d)
+
+    fig_3d.add_trace(go.Scatter3d(
+        x=x_hip,
+        y=y_hip,
+        z=z_hip,
+        mode="lines",
+        line=dict(color="#22D3EE", width=7),
+        name="Hipérbola",
+        showlegend=(signo == 1)
+    ))
+
+HTML(fig_3d.to_html(include_plotlyjs="cdn", full_html=False))
+```

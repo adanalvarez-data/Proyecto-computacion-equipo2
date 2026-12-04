@@ -28,6 +28,7 @@ format:
     theme: cosmo
     toc: true
     code-fold: show
+    include-after-body: selector-tema.html
 
 execute:
   error: true

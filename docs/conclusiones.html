@@ -262,6 +262,393 @@ window.Quarto = {
 </section>
 
 </main> <!-- /main -->
+<style>
+
+  /* Barra de botones para la página de Inicio */
+
+  .selector-tema-inicio {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 14px 0 22px 0;
+
+    padding: 10px 14px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(15, 23, 42, 0.12);
+
+    background-color: rgba(148, 163, 184, 0.08);
+
+  }
+
+
+
+  .selector-tema-titulo {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-right: 4px;
+
+  }
+
+
+
+  .btn-color-tema {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 5px 12px;
+
+    border-radius: 999px;
+
+    border: 1px solid rgba(15, 23, 42, 0.2);
+
+    background-color: #ffffff;
+
+    color: #0f172a;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+  }
+
+
+
+  .btn-color-tema:hover {
+
+    transform: translateY(-1px);
+
+  }
+
+
+
+  .btn-color-tema.activo {
+
+    border: 2px solid #1b365d;
+
+    font-weight: 700;
+
+    box-shadow: 0 2px 6px rgba(27, 54, 93, 0.18);
+
+  }
+
+
+
+  .btn-color-tema .punto {
+
+    width: 11px;
+
+    height: 11px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(0, 0, 0, 0.25);
+
+    display: inline-block;
+
+  }
+
+
+
+  /* 1. Marfil (papel académico anti-reflejo) */
+
+  html[data-tema="marfil"],
+
+  html[data-tema="marfil"] body,
+
+  html[data-tema="marfil"] #quarto-content {
+
+    background-color: #f7f4ec !important;
+
+    color: #1f2421 !important;
+
+  }
+
+
+
+  html[data-tema="marfil"] pre,
+
+  html[data-tema="marfil"] div.sourceCode {
+
+    background-color: #efeae0 !important;
+
+    border-color: #dcd5c5 !important;
+
+  }
+
+
+
+  html[data-tema="marfil"] table,
+
+  html[data-tema="marfil"] .table {
+
+    --bs-table-bg: transparent;
+
+    color: #1f2421 !important;
+
+  }
+
+
+
+  /* 2. Gris Perla (limpio y técnico) */
+
+  html[data-tema="perla"],
+
+  html[data-tema="perla"] body,
+
+  html[data-tema="perla"] #quarto-content {
+
+    background-color: #edf2f7 !important;
+
+    color: #0f172a !important;
+
+  }
+
+
+
+  html[data-tema="perla"] pre,
+
+  html[data-tema="perla"] div.sourceCode {
+
+    background-color: #e2e8f0 !important;
+
+    border-color: #cbd5e1 !important;
+
+  }
+
+
+
+  html[data-tema="perla"] table,
+
+  html[data-tema="perla"] .table {
+
+    --bs-table-bg: transparent;
+
+    color: #0f172a !important;
+
+  }
+
+
+
+  /* 3. Azul Noche (alto contraste para salón oscuro) */
+
+  html[data-tema="oscuro"],
+
+  html[data-tema="oscuro"] body,
+
+  html[data-tema="oscuro"] #quarto-content {
+
+    background-color: #0f172a !important;
+
+    color: #e2e8f0 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] h1,
+
+  html[data-tema="oscuro"] h2,
+
+  html[data-tema="oscuro"] h3,
+
+  html[data-tema="oscuro"] h4,
+
+  html[data-tema="oscuro"] .title {
+
+    color: #f8fafc !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] a,
+
+  html[data-tema="oscuro"] #TOC a.active {
+
+    color: #38bdf8 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] #TOC,
+
+  html[data-tema="oscuro"] #TOC a,
+
+  html[data-tema="oscuro"] .sidebar,
+
+  html[data-tema="oscuro"] .sidebar a {
+
+    color: #cbd5e1 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .navbar {
+
+    background-color: #020617 !important;
+
+    border-bottom: 1px solid #1e293b !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .navbar a,
+
+  html[data-tema="oscuro"] .navbar-brand,
+
+  html[data-tema="oscuro"] .nav-link {
+
+    color: #f1f5f9 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] pre,
+
+  html[data-tema="oscuro"] div.sourceCode {
+
+    background-color: #1e293b !important;
+
+    color: #e2e8f0 !important;
+
+    border-color: #334155 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] pre code {
+
+    color: #e2e8f0 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] table,
+
+  html[data-tema="oscuro"] .table,
+
+  html[data-tema="oscuro"] th,
+
+  html[data-tema="oscuro"] td {
+
+    --bs-table-bg: transparent;
+
+    color: #e2e8f0 !important;
+
+    border-color: #334155 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .selector-tema-inicio {
+
+    border-color: #334155;
+
+    background-color: #1e293b;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .btn-color-tema {
+
+    background-color: #0f172a;
+
+    color: #e2e8f0;
+
+    border-color: #475569;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .btn-color-tema.activo {
+
+    border-color: #38bdf8;
+
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+
+  }
+
+</style>
+
+
+
+<script>
+
+  (function () {
+
+    function aplicarTema(id) {
+
+      if (!id || id === "blanco") {
+
+        document.documentElement.removeAttribute("data-tema");
+
+        id = "blanco";
+
+      } else {
+
+        document.documentElement.setAttribute("data-tema", id);
+
+      }
+
+      localStorage.setItem("atlas-tema", id);
+
+
+
+      document.querySelectorAll(".btn-color-tema").forEach(function (btn) {
+
+        btn.classList.toggle("activo", btn.getAttribute("data-set-tema") === id);
+
+      });
+
+    }
+
+
+
+    aplicarTema(localStorage.getItem("atlas-tema") || "blanco");
+
+
+
+    document.querySelectorAll(".btn-color-tema").forEach(function (btn) {
+
+      btn.addEventListener("click", function () {
+
+        aplicarTema(btn.getAttribute("data-set-tema"));
+
+      });
+
+    });
+
+  })();
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -233,7 +233,7 @@ window.Quarto = {
 </header>
 
 
-<div id="99cd2d32" class="cell" data-execution_count="1">
+<div id="d29cf0b8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> funciones <span class="im">import</span> (</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    x, y, u, v,</span>
@@ -307,7 +307,7 @@ window.Quarto = {
 <section id="pruebas-de-las-funciones" class="level2">
 <h2 class="anchored" data-anchor-id="pruebas-de-las-funciones">Pruebas de las funciones</h2>
 <p>Antes de analizar la ecuación del equipo, verificamos cada función con cónicas sencillas cuyos resultados conocemos a mano:</p>
-<div id="06a04f8a" class="cell" data-execution_count="2">
+<div id="90e11478" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clasificación sin término xy</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> clasificar_conica(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>) <span class="op">==</span> <span class="st">"elipse"</span>        <span class="co"># x^2 + y^2 = 1</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> clasificar_conica(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>) <span class="op">==</span> <span class="st">"parábola"</span>      <span class="co"># x^2 - y = 0</span></span>
@@ -332,7 +332,7 @@ window.Quarto = {
 <section id="clasificación" class="level2">
 <h2 class="anchored" data-anchor-id="clasificación">Clasificación</h2>
 <p>Extraemos los coeficientes de <span class="math inline">\(3x^2 - 10xy + 3y^2 + 32 = 0\)</span> y calculamos el discriminante <span class="math inline">\(\Delta = B^2 - 4AC\)</span>:</p>
-<div id="8d5fa90b" class="cell" data-execution_count="3">
+<div id="9450bdbb" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>A, B, C, D, E, F <span class="op">=</span> coeficientes(ecuacion)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>discriminante <span class="op">=</span> B<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">4</span> <span class="op">*</span> A <span class="op">*</span> C</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tipo <span class="op">=</span> clasificar_conica(A, B, C)</span>
@@ -351,7 +351,7 @@ Tipo de cónica: hipérbola</code></pre>
 <section id="rotación-de-ejes" class="level2">
 <h2 class="anchored" data-anchor-id="rotación-de-ejes">Rotación de ejes</h2>
 <p>Para eliminar el término <span class="math inline">\(Bxy\)</span> usamos <span class="math inline">\(\tan(2\theta) = \frac{B}{A - C}\)</span>. En nuestra ecuación <span class="math inline">\(A = C = 3\)</span>, por lo que <span class="math inline">\(A - C = 0\)</span> y la tangente no está definida. Esto corresponde al caso <span class="math inline">\(A = C\)</span>: tomamos <span class="math inline">\(2\theta = \frac{\pi}{2}\)</span> y rotamos <span class="math inline">\(\theta = \frac{\pi}{4}\)</span> (<span class="math inline">\(45^\circ\)</span>).</p>
-<div id="34de9244" class="cell" data-execution_count="4">
+<div id="fdc93324" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> angulo_rotacion(A, B, C)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"theta = </span><span class="sc">{</span>theta<span class="sc">}</span><span class="ss"> rad = </span><span class="sc">{</span>sp<span class="sc">.</span>deg(theta)<span class="sc">}</span><span class="ss">°"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -359,7 +359,7 @@ Tipo de cónica: hipérbola</code></pre>
 </div>
 </div>
 <p>Sustituimos <span class="math inline">\(x = u\cos\theta - v\sin\theta\)</span> y <span class="math inline">\(y = u\sin\theta + v\cos\theta\)</span>:</p>
-<div id="cdd0da58" class="cell" data-execution_count="5">
+<div id="a3b40dae" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rotada <span class="op">=</span> rotar_ecuacion(ecuacion, theta)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rotada, <span class="st">"= 0"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -371,7 +371,7 @@ Tipo de cónica: hipérbola</code></pre>
 <section id="forma-canónica" class="level2">
 <h2 class="anchored" data-anchor-id="forma-canónica">Forma canónica</h2>
 <p>Pasamos el término independiente y dividimos entre <span class="math inline">\(-32\)</span>:</p>
-<div id="ae4bc446" class="cell" data-execution_count="6">
+<div id="9a50df69" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>canonica <span class="op">=</span> sp.expand((rotada <span class="op">-</span> <span class="dv">32</span>) <span class="op">/</span> (<span class="op">-</span><span class="dv">32</span>))</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(canonica, <span class="st">"= 1"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -425,7 +425,7 @@ Figura&nbsp;1: Bosquejo de la hipérbola alineada en el sistema <span class="mat
 <section id="elementos" class="level2">
 <h2 class="anchored" data-anchor-id="elementos">Elementos</h2>
 <p>Calculamos <span class="math inline">\(c = \sqrt{a^2 + b^2}\)</span>, la excentricidad <span class="math inline">\(e = \frac{c}{a}\)</span>, vértices, focos y asíntotas en ambos sistemas:</p>
-<div id="11457a07" class="cell" data-execution_count="8">
+<div id="c0c21337" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> sp.Integer(<span class="dv">4</span>), sp.Integer(<span class="dv">2</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> sp.sqrt(a<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> b<span class="op">**</span><span class="dv">2</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> c <span class="op">/</span> a</span>
@@ -516,6 +516,393 @@ Comprobación de vértices en la ecuación original: correcta.</code></pre>
 </section>
 
 </main> <!-- /main -->
+<style>
+
+  /* Barra de botones para la página de Inicio */
+
+  .selector-tema-inicio {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 14px 0 22px 0;
+
+    padding: 10px 14px;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(15, 23, 42, 0.12);
+
+    background-color: rgba(148, 163, 184, 0.08);
+
+  }
+
+
+
+  .selector-tema-titulo {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-right: 4px;
+
+  }
+
+
+
+  .btn-color-tema {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 5px 12px;
+
+    border-radius: 999px;
+
+    border: 1px solid rgba(15, 23, 42, 0.2);
+
+    background-color: #ffffff;
+
+    color: #0f172a;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+  }
+
+
+
+  .btn-color-tema:hover {
+
+    transform: translateY(-1px);
+
+  }
+
+
+
+  .btn-color-tema.activo {
+
+    border: 2px solid #1b365d;
+
+    font-weight: 700;
+
+    box-shadow: 0 2px 6px rgba(27, 54, 93, 0.18);
+
+  }
+
+
+
+  .btn-color-tema .punto {
+
+    width: 11px;
+
+    height: 11px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(0, 0, 0, 0.25);
+
+    display: inline-block;
+
+  }
+
+
+
+  /* 1. Marfil (papel académico anti-reflejo) */
+
+  html[data-tema="marfil"],
+
+  html[data-tema="marfil"] body,
+
+  html[data-tema="marfil"] #quarto-content {
+
+    background-color: #f7f4ec !important;
+
+    color: #1f2421 !important;
+
+  }
+
+
+
+  html[data-tema="marfil"] pre,
+
+  html[data-tema="marfil"] div.sourceCode {
+
+    background-color: #efeae0 !important;
+
+    border-color: #dcd5c5 !important;
+
+  }
+
+
+
+  html[data-tema="marfil"] table,
+
+  html[data-tema="marfil"] .table {
+
+    --bs-table-bg: transparent;
+
+    color: #1f2421 !important;
+
+  }
+
+
+
+  /* 2. Gris Perla (limpio y técnico) */
+
+  html[data-tema="perla"],
+
+  html[data-tema="perla"] body,
+
+  html[data-tema="perla"] #quarto-content {
+
+    background-color: #edf2f7 !important;
+
+    color: #0f172a !important;
+
+  }
+
+
+
+  html[data-tema="perla"] pre,
+
+  html[data-tema="perla"] div.sourceCode {
+
+    background-color: #e2e8f0 !important;
+
+    border-color: #cbd5e1 !important;
+
+  }
+
+
+
+  html[data-tema="perla"] table,
+
+  html[data-tema="perla"] .table {
+
+    --bs-table-bg: transparent;
+
+    color: #0f172a !important;
+
+  }
+
+
+
+  /* 3. Azul Noche (alto contraste para salón oscuro) */
+
+  html[data-tema="oscuro"],
+
+  html[data-tema="oscuro"] body,
+
+  html[data-tema="oscuro"] #quarto-content {
+
+    background-color: #0f172a !important;
+
+    color: #e2e8f0 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] h1,
+
+  html[data-tema="oscuro"] h2,
+
+  html[data-tema="oscuro"] h3,
+
+  html[data-tema="oscuro"] h4,
+
+  html[data-tema="oscuro"] .title {
+
+    color: #f8fafc !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] a,
+
+  html[data-tema="oscuro"] #TOC a.active {
+
+    color: #38bdf8 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] #TOC,
+
+  html[data-tema="oscuro"] #TOC a,
+
+  html[data-tema="oscuro"] .sidebar,
+
+  html[data-tema="oscuro"] .sidebar a {
+
+    color: #cbd5e1 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .navbar {
+
+    background-color: #020617 !important;
+
+    border-bottom: 1px solid #1e293b !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .navbar a,
+
+  html[data-tema="oscuro"] .navbar-brand,
+
+  html[data-tema="oscuro"] .nav-link {
+
+    color: #f1f5f9 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] pre,
+
+  html[data-tema="oscuro"] div.sourceCode {
+
+    background-color: #1e293b !important;
+
+    color: #e2e8f0 !important;
+
+    border-color: #334155 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] pre code {
+
+    color: #e2e8f0 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] table,
+
+  html[data-tema="oscuro"] .table,
+
+  html[data-tema="oscuro"] th,
+
+  html[data-tema="oscuro"] td {
+
+    --bs-table-bg: transparent;
+
+    color: #e2e8f0 !important;
+
+    border-color: #334155 !important;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .selector-tema-inicio {
+
+    border-color: #334155;
+
+    background-color: #1e293b;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .btn-color-tema {
+
+    background-color: #0f172a;
+
+    color: #e2e8f0;
+
+    border-color: #475569;
+
+  }
+
+
+
+  html[data-tema="oscuro"] .btn-color-tema.activo {
+
+    border-color: #38bdf8;
+
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+
+  }
+
+</style>
+
+
+
+<script>
+
+  (function () {
+
+    function aplicarTema(id) {
+
+      if (!id || id === "blanco") {
+
+        document.documentElement.removeAttribute("data-tema");
+
+        id = "blanco";
+
+      } else {
+
+        document.documentElement.setAttribute("data-tema", id);
+
+      }
+
+      localStorage.setItem("atlas-tema", id);
+
+
+
+      document.querySelectorAll(".btn-color-tema").forEach(function (btn) {
+
+        btn.classList.toggle("activo", btn.getAttribute("data-set-tema") === id);
+
+      });
+
+    }
+
+
+
+    aplicarTema(localStorage.getItem("atlas-tema") || "blanco");
+
+
+
+    document.querySelectorAll(".btn-color-tema").forEach(function (btn) {
+
+      btn.addEventListener("click", function () {
+
+        aplicarTema(btn.getAttribute("data-set-tema"));
+
+      });
+
+    });
+
+  })();
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

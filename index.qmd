@@ -9,6 +9,16 @@ author:
 date: "2026-12-03"
 ---
 
+```{=html}
+<div class="selector-tema-inicio">
+  <span class="selector-tema-titulo">Color de fondo:</span>
+  <button type="button" class="btn-color-tema" data-set-tema="blanco"><span class="punto" style="background:#ffffff"></span>Blanco</button>
+  <button type="button" class="btn-color-tema" data-set-tema="marfil"><span class="punto" style="background:#f7f4ec"></span>Marfil</button>
+  <button type="button" class="btn-color-tema" data-set-tema="perla"><span class="punto" style="background:#edf2f7"></span>Gris Perla</button>
+  <button type="button" class="btn-color-tema" data-set-tema="oscuro"><span class="punto" style="background:#0f172a"></span>Azul Noche</button>
+</div>
+```
+
 ## Presentación
 
 En este sitio analizamos la cónica

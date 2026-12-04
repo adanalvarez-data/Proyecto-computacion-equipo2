@@ -46,14 +46,14 @@
     "href": "index.html",
     "title": "Atlas de cónicas: \\(3x^2 - 10xy + 3y^2 + 32 = 0\\)",
     "section": "",
-    "text": "En este sitio analizamos la cónica\n\\[\n3x^2 - 10xy + 3y^2 + 32 = 0\n\\]\nintegrando los temas de Geometría Analítica (clasificación mediante el discriminante, rotación de ejes, elementos de las cónicas y lugares geométricos) con las herramientas del Taller de Cómputo: SymPy para el análisis algebraico, NumPy para las transformaciones y la simulación, y Matplotlib y Plotly para las gráficas. El término \\(xy\\) indica que la cónica está rotada respecto a los ejes coordenados."
+    "text": "Color de fondo:\n  Blanco\n  Marfil\n  Gris Perla\n  Azul Noche"
   },
   {
     "objectID": "index.html#presentación",
     "href": "index.html#presentación",
     "title": "Atlas de cónicas: \\(3x^2 - 10xy + 3y^2 + 32 = 0\\)",
-    "section": "",
-    "text": "En este sitio analizamos la cónica\n\\[\n3x^2 - 10xy + 3y^2 + 32 = 0\n\\]\nintegrando los temas de Geometría Analítica (clasificación mediante el discriminante, rotación de ejes, elementos de las cónicas y lugares geométricos) con las herramientas del Taller de Cómputo: SymPy para el análisis algebraico, NumPy para las transformaciones y la simulación, y Matplotlib y Plotly para las gráficas. El término \\(xy\\) indica que la cónica está rotada respecto a los ejes coordenados."
+    "section": "Presentación",
+    "text": "Presentación\nEn este sitio analizamos la cónica\n\\[\n3x^2 - 10xy + 3y^2 + 32 = 0\n\\]\nintegrando los temas de Geometría Analítica (clasificación mediante el discriminante, rotación de ejes, elementos de las cónicas y lugares geométricos) con las herramientas del Taller de Cómputo: SymPy para el análisis algebraico, NumPy para las transformaciones y la simulación, y Matplotlib y Plotly para las gráficas. El término \\(xy\\) indica que la cónica está rotada respecto a los ejes coordenados."
   },
   {
     "objectID": "index.html#resumen-de-resultados",
